@@ -35,10 +35,10 @@ for(const width of [390,1440])for(const panel of ['profile','history'] as const)
  await page.getByRole('button',{name:'عودة',exact:true}).click();
  await expect(policies).toBeVisible();await expect(page).not.toHaveURL(/panel=/);
 });
-for(const size of [{width:1440,height:900},{width:390,height:844}])test(`owner panel includes all twelve sections and has no horizontal clipping ${size.width}`,async({page})=>{
+for(const size of [{width:1440,height:900},{width:390,height:844}])test(`owner panel includes all thirteen sections and has no horizontal clipping ${size.width}`,async({page})=>{
  await page.setViewportSize(size);await setup(page);
  await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();
- const nav=(await ownerNav(page));await expect(nav.getByRole('button')).toHaveCount(12);
+ const nav=(await ownerNav(page));await expect(nav.getByRole('button')).toHaveCount(13);
  await expect(page.getByRole('heading',{name:'نظرة عامة وتنبيهات'})).toBeVisible();
  await (await ownerNav(page)).getByRole('button',{name:'المستخدمون',exact:true}).click();await expect(page.getByRole('button',{name:'فتح ملف المستخدم'})).toBeVisible();
  await (await ownerNav(page)).getByRole('button',{name:'صحة النظام',exact:true}).click();await expect(page.getByText('غير معروف',{exact:true}).first()).toBeVisible();

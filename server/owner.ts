@@ -51,7 +51,7 @@ export async function handleOwner(request: Request, env: AuthEnv = envNow(), tra
     try { body=JSON.parse(await boundedProviderText(request.body,4096)); } catch { return liveResponse(400,'INVALID_REQUEST'); }
     if(!object(body) || typeof body.action!=='string') throw new WhopError('INVALID_REQUEST',400);
     // Read-only navigation must not consume the stricter purchase/redemption/mutation budget.
-    const scope=['profile','view','receipt','partners','promos','reviews'].includes(body.action)?'host':'checkout';
+    const scope=['profile','view','receipt','partners','designs','promos','reviews'].includes(body.action)?'host':'checkout';
     const limited = await enforceRateLimit(request,env,transport,scope); if(limited) return limited;
     const session = await resolveOwnerSession(request,env,transport);
     if (!session) {
@@ -96,6 +96,11 @@ export async function handleOwner(request: Request, env: AuthEnv = envNow(), tra
     if(body.action==='partners'&&exact(body,['action'])) {
       const list=await rpc('bud_site_partners_owner',{p_actor:session.hostId,p_discord:session.discordId},secret,transport);
       if(!Array.isArray(list)||list.length>30)throw new WhopError('OWNER_BACKEND_UNAVAILABLE');
+      return liveResponse(200,'OK',list,refreshed);
+    }
+    if(body.action==='designs'&&exact(body,['action'])) {
+      const list=await rpc('bud_site_designs_owner',{p_actor:session.hostId,p_discord:session.discordId},secret,transport);
+      if(!Array.isArray(list)||list.length>120)throw new WhopError('OWNER_BACKEND_UNAVAILABLE');
       return liveResponse(200,'OK',list,refreshed);
     }
     if(body.action==='receipt') {
@@ -148,6 +153,24 @@ export async function handleOwner(request: Request, env: AuthEnv = envNow(), tra
       if(body.action==='inspectPayment')return liveResponse(200,'OK',{verified:true,orderId:p.orderId,amountMinor:stored.amountMinor,currency:stored.currency,fulfilled:stored.fulfilled,credited:false},refreshed);
       const receipt=await rpc('bud_owner_recover_payment',{p_actor:session.hostId,p_discord:session.discordId,p_operation:body.operationId,
         p_payment:p.paymentId,p_order:p.orderId,p_expected:stored,p_reason:body.reason.trim()},secret,transport);
+      return liveResponse(200,'OK',receipt,refreshed);
+    }
+    if(body.action==='designSave'||body.action==='designDelete'){
+      if(body.action==='designSave'){
+        if(!exact(p,['id','title','imageUrl','description','sortOrder','visible'])||
+          (p.id!==null&&(typeof p.id!=='string'||!uuid.test(p.id)))||
+          typeof p.title!=='string'||p.title.trim().length<2||p.title.trim().length>100||
+          typeof p.description!=='string'||p.description.length>280||
+          typeof p.imageUrl!=='string'||p.imageUrl.length>500||
+          !Number.isInteger(p.sortOrder)||Number(p.sortOrder)<0||Number(p.sortOrder)>999||
+          typeof p.visible!=='boolean')throw new WhopError('INVALID_REQUEST',400);
+        let image:URL;try{image=new URL(p.imageUrl);}catch{throw new WhopError('INVALID_REQUEST',400);}
+        if(image.protocol!=='https:'||!image.hostname||image.username||image.password||image.hash||
+          !/\.(png|jpe?g|webp)$/i.test(image.pathname))throw new WhopError('INVALID_REQUEST',400);
+      }else if(!exact(p,['id'])||typeof p.id!=='string'||!uuid.test(p.id))throw new WhopError('INVALID_REQUEST',400);
+      const receipt=await rpc('bud_site_design_command',{p_actor:session.hostId,p_discord:session.discordId,
+        p_operation:body.operationId,p_kind:body.action,p_body:{...p,reason:body.reason.trim()}},secret,transport);
+      if(!object(receipt)||typeof receipt.replayed!=='boolean')throw new WhopError('OWNER_RECEIPT_UNCONFIRMED');
       return liveResponse(200,'OK',receipt,refreshed);
     }
     if(body.action==='partnerSave'||body.action==='partnerDelete'){
