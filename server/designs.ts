@@ -30,7 +30,7 @@ export async function handlePublicDesigns(request:Request,env:AuthEnv=envNow(),t
   };
   if(!data.every(valid))return liveResponse(503,'DESIGNS_UNAVAILABLE');
   const result=liveResponse(200,'OK',data);
-  result.headers.set('Cache-Control','public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+  result.headers.set('Cache-Control','no-store');
   return result;
  }catch{return liveResponse(503,'DESIGNS_UNAVAILABLE');}
 }
