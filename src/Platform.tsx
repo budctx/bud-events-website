@@ -13,7 +13,7 @@ import {readOwnerReturn,clearOwnerReturn} from './owner-return';
 import type {OwnerReturn} from './owner-return';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './platform.css';
-import {LifeBuoy, Menu, Palette, X} from 'lucide-react';
+import {LifeBuoy, Menu, X} from 'lucide-react';
 import {MiniGamesPreview} from './MiniGamesPreview';
 import { HeroArtwork } from './HeroArtwork';
 import { InterfaceIcon } from './InterfaceControls';
@@ -28,6 +28,7 @@ import type { HostEvent } from './host-client';
 import type {MiniRun} from './mini-games/session.ts';
 const EventCarousel = lazy(() => import('./EventCarousel'));
 const BotCatalog = lazy(() => import('./BotCatalog'));
+const DesignGallery = lazy(() => import('./DesignGallery'));
 const EventSetupModal=lazy(()=>import('./EventSetupModal'));
 const MiniSetupModal=lazy(()=>import('./mini-games/MiniSetupModal').then(m=>({default:m.MiniSetupModal})));
 const HostPortal = lazy(() => import('./HostPortal'));
@@ -264,7 +265,7 @@ export default function Platform({ onPlay }: PlatformProps) {
       : 'تحتاج إلى مفتاح بُعد لبدء فعالية جديدة.'
     : null;
 
-  const mainNavigation = (<nav id="platform-main-navigation" data-mobile-open={mobileMenuOpen} className="platform-navigation" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>{(['home', 'events', 'bots', 'designs'] as const).map(item => <button type="button" key={item} data-testid={`nav-${item}`} aria-label={`${t[item]}${item === 'bots' || item === 'designs' ? ` · ${t.soon}` : ''}`} aria-current={page === item ? 'page' : undefined} className={item === 'bots' || item === 'designs' ? 'platform-future-link' : ''} onPointerEnter={item === 'events' ? () => { void loadEventPreview(); } : undefined} onFocus={item === 'events' ? () => { void loadEventPreview(); } : undefined} onClick={() => mobileHome?closeMobileMenu(()=>navigate(item)):navigate(item)}><span className="platform-nav-icon"><InterfaceIcon kind={item} /></span><span className="platform-nav-label">{t[item]}{(item === 'bots' || item === 'designs') && <small> · {t.soon}</small>}</span></button>)}</nav>);
+  const mainNavigation = (<nav id="platform-main-navigation" data-mobile-open={mobileMenuOpen} className="platform-navigation" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>{(['home', 'events', 'bots', 'designs'] as const).map(item => <button type="button" key={item} data-testid={`nav-${item}`} aria-label={`${t[item]}${item === 'bots' ? ` · ${t.soon}` : ''}`} aria-current={page === item ? 'page' : undefined} className={item === 'bots' ? 'platform-future-link' : ''} onPointerEnter={item === 'events' ? () => { void loadEventPreview(); } : undefined} onFocus={item === 'events' ? () => { void loadEventPreview(); } : undefined} onClick={() => mobileHome?closeMobileMenu(()=>navigate(item)):navigate(item)}><span className="platform-nav-icon"><InterfaceIcon kind={item} /></span><span className="platform-nav-label">{t[item]}{(item === 'bots') && <small> · {t.soon}</small>}</span></button>)}</nav>);
   if(panel==='owner'&&account.session)return <Suspense fallback={<BudSkeleton label="جارٍ تحميل لوحة المالك…"/>}><OwnerPanel key={account.session.id} ownerId={account.session.id} ownerName={account.session.displayName} initialReturn={ownerReturn} onClose={()=>{setOwnerReturn(null);setPanel('profile');}}/></Suspense>;
 
   return <div className={`platform platform-${page}${page==='events'&&(!panel||panel==='setup')?' platform-events-fit':''}`} dir={locale === 'ar' ? 'rtl' : 'ltr'} data-testid="platform-root">
@@ -307,7 +308,7 @@ export default function Platform({ onPlay }: PlatformProps) {
          </section>
         <aside className="platform-proof" aria-label={locale === 'ar' ? 'المجتمع والشركاء' : 'Community and partners'} data-node-id="359:2272"><div className="platform-partners-empty">{partners.length>0?<><strong>شركاؤنا</strong><BudLogoCarousel logos={partners}/></>:t.partners}</div><div className="platform-reviews-desktop"><PublicReviews/></div></aside>
       </> : <>
-        <div className="platform-gallery-intro"><h1>{page === 'events' ? t.galleryTitle : t[page]}</h1><p>{page === 'events' ? t.galleryDescription : t.soonDescription}</p>{page === 'events' && <button className="platform-action platform-action-secondary platform-event-how" data-testid="event-how" onClick={() => setModal('how')}>{t.how}</button>}</div>
+        <div className="platform-gallery-intro"><h1>{page === 'events' ? t.galleryTitle : t[page]}</h1><p>{page === 'events' ? t.galleryDescription : page === 'designs' ? 'تصاميم تترك بصمتها في مجتمعك. استكشف أعمالنا عن قرب، من الفكرة وحتى أدق التفاصيل.' : t.soonDescription}</p>{page === 'events' && <button className="platform-action platform-action-secondary platform-event-how" data-testid="event-how" onClick={() => setModal('how')}>{t.how}</button>}</div>
         {page === 'events' ? <Suspense fallback={<BudSkeleton label="جارٍ تحميل الفعاليات…"/>}><EventCarousel mini={<Card component="article" className="platform-product-card bud-catalog-card platform-upcoming-event platform-mini-event" data-testid="product-card-mini" aria-label="فعالية ميني قيمز">
  <MiniGamesPreview/>
  <div className="platform-product-information"><p className="platform-product-eyebrow">فعالية صوتية على Discord</p><h2><ComicEventTitle>ميني قيمز</ComicEventTitle></h2>
@@ -336,7 +337,7 @@ export default function Platform({ onPlay }: PlatformProps) {
           {promoError&&<small role="alert">{promoError} <button type="button" onClick={()=>{try{sessionStorage.removeItem('bud-promo-code');}catch{}const url=new URL(location.href);url.searchParams.delete('promoCode');url.searchParams.delete('coupon');location.assign(url.href);}}>المتابعة بدون كوبون</button></small>}
 
           {ongoing?.localMissing&&<BudNotice tone="warning" persistent>تقدم هذه الفعالية غير موجود في هذا المتصفح.</BudNotice>}
-          </div></div></Card></EventCarousel></Suspense> : page==='bots'?<Suspense fallback={<BudSkeleton label="جارٍ تحميل البوتات…"/>}><BotCatalog/></Suspense>:page==='designs'?<section className="platform-designs-empty" aria-labelledby="platform-designs-title"><div className="platform-designs-empty-mark" aria-hidden="true"><Palette/></div><BudBadge tone="warning" variant="outline">{t.soon}</BudBadge><h2 id="platform-designs-title">{t.designs}</h2><p>{t.soonDescription}</p><button className="platform-action platform-action-primary" onClick={()=>navigate('events')}>{t.explore}</button></section>:<article className="platform-product-card platform-coming-soon"><div><p className="platform-status"><BudBadge tone="warning" variant="outline">{t.soon}</BudBadge></p><h2>{t[page]}</h2><p>{t.soonDescription}</p><button className="platform-action platform-action-secondary" onClick={() => setModal('soon')}>{locale === 'ar' ? 'تفاصيل المنتج' : 'Product details'}</button></div></article>}
+          </div></div></Card></EventCarousel></Suspense> : page==='bots'?<Suspense fallback={<BudSkeleton label="جارٍ تحميل البوتات…"/>}><BotCatalog/></Suspense>:page==='designs'?<Suspense fallback={<BudSkeleton label="جارٍ تحميل معرض التصاميم…"/>}><DesignGallery/></Suspense>:<article className="platform-product-card platform-coming-soon"><div><p className="platform-status"><BudBadge tone="warning" variant="outline">{t.soon}</BudBadge></p><h2>{t[page]}</h2><p>{t.soonDescription}</p><button className="platform-action platform-action-secondary" onClick={() => setModal('soon')}>{locale === 'ar' ? 'تفاصيل المنتج' : 'Product details'}</button></div></article>}
       </>}
     </main>
     {page==='events'&&panel==='setup'&&account.session&&<Suspense fallback={<BudSkeleton label="جارٍ فتح إعداد الفعالية…"/>}><EventSetupModal key={account.session.id} locale={locale} onAuthLost={account.expire} onClose={closePanel} onPlay={event=>onPlay(event,locale)}/></Suspense>}
