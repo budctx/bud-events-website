@@ -639,8 +639,9 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:430,
  await card.getByRole('button',{name:'تفاصيل الرومات المؤقتة'}).click();
  await expect(page.getByRole('dialog',{name:'الرومات المؤقتة'})).toContainText('لم يُطرح');
  await page.keyboard.press('Escape');
+ await page.route('**/api/owner?public=designs',route=>route.fulfill({status:200,json:{code:'OK',data:[]}}));
  await page.goto('/?screen=designs&lang=ar');
- await expect(page.locator('.platform-designs-empty')).toBeVisible();
- await expect(page.getByRole('button',{name:'اختر فعاليتك',exact:true})).toBeVisible();
+ await expect(page.getByTestId('design-gallery')).toBeVisible();
+ await expect(page.getByRole('heading',{name:'معرضنا قيد التجهيز'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
