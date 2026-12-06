@@ -50,7 +50,7 @@ test('owner uploads, reviews and publishes a real gallery entry via existing con
  await page.route('**/api/host',r=>r.fulfill(ok({credits:2,events:[],products:[],contentVersions:[]})));
  await page.route('**/api/owner?public=designs',r=>r.fulfill(ok(owned.filter(x=>x.visible))));
  await page.route('https://cepmvqqrjcvhyzszqand.supabase.co/storage/v1/object/public/**',r=>r.fulfill({status:200,contentType:'image/png',body:oneByOne}));
- await page.route('**/api/design-upload',r=>r.fulfill(ok({imageUrl:asset})));
+ await page.route('**/api/owner?upload=design',r=>r.fulfill(ok({imageUrl:asset})));
  await page.route('**/api/owner',r=>{
   const body=r.request().postDataJSON();
   if(body.action==='profile')return r.fulfill(ok({owner:true}));
