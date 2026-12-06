@@ -48,8 +48,8 @@ export default function DesignGallery(){
   {status==='error'&&<div className="bud-design-gallery-state" role="alert"><Images aria-hidden="true"/><h2>تعذر تحميل التصاميم</h2><p>يمكنك إعادة المحاولة دون مغادرة الصفحة.</p><button type="button" onClick={()=>setRevision(v=>v+1)}><RefreshCw aria-hidden="true"/> إعادة المحاولة</button></div>}
   {status==='ready'&&items.length===0&&<div className="bud-design-gallery-state"><Images aria-hidden="true"/><h2>{previewOnly?'معاينة المعرض جاهزة':'معرضنا قيد التجهيز'}</h2><p>{previewOnly?'هذه معاينة للواجهة دون اتصال ببيانات الإنتاج. ستظهر الأعمال الفعلية بعد نشرها من لوحة المالك على الموقع الرسمي.':'نعمل على إضافة أعمال بُعد المختارة. ستظهر هنا فور نشرها.'}</p></div>}
   {status==='ready'&&items.length>0&&<>
-    <div className="bud-design-gallery-hint"><span>استكشف التفاصيل بتحريك المؤشر، أو اضغط على أي تصميم لمشاهدته كاملًا.</span><span className="bud-design-count">{items.length} {items.length===1?'تصميم': 'تصاميم'}</span></div>
-    <div className="bud-design-grid">
+    <div className="bud-design-gallery-hint"><span>اضغط على أي تصميم لمشاهدته كاملًا.</span><span className="bud-design-count">{items.length} {items.length===1?'تصميم': 'تصاميم'}</span></div>
+    <div className="bud-design-grid" data-count={Math.min(items.length,3)}>
      {items.map((item,index)=><button type="button" className="bud-design-tile" key={item.id} onClick={()=>setSelected(index)} aria-label={`عرض تصميم: ${item.title}`}>
        <DesignLens zoomFactor={2} lensSize={150}><img src={item.imageUrl} alt={item.title} loading={index<3?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer"/></DesignLens>
        <span className="bud-design-tile-expand" aria-hidden="true"><Expand size={16}/></span>
@@ -59,7 +59,7 @@ export default function DesignGallery(){
    </>}
    <BudDialog open={current!==null} onClose={()=>setSelected(null)} titleId="bud-design-viewer-title" className="bud-design-viewer">
     {current&&<div className="bud-design-viewer-content" dir="rtl">
-      <div className="bud-design-viewer-bar"><div><h2 id="bud-design-viewer-title">{current.title}</h2><span>{selected!+1} من {items.length}</span></div><button type="button" className="bud-design-viewer-close" aria-label="إغلاق المعاينة" onClick={()=>setSelected(null)}><X/></button></div>
+      <div className="bud-design-viewer-bar"><div><h2 id="bud-design-viewer-title">{current.title}</h2><span aria-live="polite">{selected!+1} من {items.length}</span></div><button type="button" className="bud-design-viewer-close" aria-label="إغلاق المعاينة" onClick={()=>setSelected(null)}><X/></button></div>
       <div className="bud-design-viewer-media" onTouchStart={event=>{swipe.current=event.touches[0]?.clientX??null;}} onTouchEnd={event=>{if(swipe.current===null)return;const delta=event.changedTouches[0]?.clientX-swipe.current;swipe.current=null;if(Math.abs(delta)>60)next(delta<0?1:-1);}}>
         <img src={current.imageUrl} alt={current.title} referrerPolicy="no-referrer"/>
       </div>
