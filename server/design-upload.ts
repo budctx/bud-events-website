@@ -22,7 +22,7 @@ export async function handleDesignUpload(request:Request,env:AuthEnv=envNow(),tr
  const secret=liveBackend(env);
  if(env.BUD_OWNER_PANEL_ENABLED!=='true'||env.BUD_AUTH_ENABLED!=='true'||!env.BUD_APP_ORIGIN||!secret)return liveResponse(503,'OWNER_PANEL_NOT_CONFIGURED');
  const url=new URL(request.url);
- if(url.origin!==env.BUD_APP_ORIGIN||request.headers.get('origin')!==url.origin||url.search)return liveResponse(403,'ORIGIN_DENIED');
+ if(url.origin!==env.BUD_APP_ORIGIN||request.headers.get('origin')!==url.origin||!url.pathname.endsWith('/api/owner')||url.searchParams.size!==1||url.searchParams.get('upload')!=='design')return liveResponse(403,'ORIGIN_DENIED');
  if(!request.headers.get('content-type')?.startsWith('multipart/form-data;'))return liveResponse(415,'INVALID_REQUEST');
  const claimed=Number(request.headers.get('content-length')||0);
  if(!Number.isFinite(claimed)||claimed>MAX_IMAGE_BYTES+1024*64)return liveResponse(413,'IMAGE_TOO_LARGE');
