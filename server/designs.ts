@@ -10,7 +10,17 @@ export async function handlePublicDesigns(request:Request,env:AuthEnv=envNow(),t
  const url=new URL(request.url);
  if(!url.pathname.endsWith('/api/owner')||url.searchParams.size!==1||url.searchParams.get('public')!=='designs')return liveResponse(400,'INVALID_REQUEST');
  const secret=liveBackend(env);
- if(!secret)return liveResponse(503,'DESIGNS_NOT_CONFIGURED');
+ // Vercel Preview deliberately has no production Supabase credentials.
+ // Render an explicit read-only preview state instead of misreporting a database outage.
+ // Never mask missing credentials on the production deployment.
+ if(!secret){
+  if(env.VERCEL_ENV==='preview'){
+   const empty=liveResponse(200,'OK',[]);
+   empty.headers.set('X-Bud-Designs-Mode','preview');
+   return empty;
+  }
+  return liveResponse(503,'DESIGNS_NOT_CONFIGURED');
+ }
  try{
   const response=await transport(PROJECT+'/rest/v1/rpc/bud_site_designs_public',{
    method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),
