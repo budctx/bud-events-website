@@ -108,7 +108,7 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:844,
  await page.setViewportSize(viewport);await page.goto('/designs');
  await page.locator('.bud-design-tile').first().click();
  const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();
- for(const locator of [page.getByRole('button',{name:'إغلاق المعاينة'}),page.getByRole('button',{name:'التصميم التالي'}),dialog.locator('.bud-design-viewer-media img')]){
+ for(const locator of [dialog,page.getByRole('button',{name:'إغلاق المعاينة'}),page.getByRole('button',{name:'التصميم التالي'}),dialog.locator('.bud-design-viewer-media img')]){
   const bounds=await locator.boundingBox();expect(bounds).toBeTruthy();
   expect(bounds!.x).toBeGreaterThanOrEqual(0);expect(bounds!.y).toBeGreaterThanOrEqual(0);
   expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(viewport.width);
