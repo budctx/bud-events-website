@@ -166,7 +166,7 @@ export async function handleOwner(request: Request, env: AuthEnv = envNow(), tra
           typeof p.visible!=='boolean')throw new WhopError('INVALID_REQUEST',400);
         let image:URL;try{image=new URL(p.imageUrl);}catch{throw new WhopError('INVALID_REQUEST',400);}
         if(image.protocol!=='https:'||!image.hostname||image.username||image.password||image.hash||
-          !/\\.(png|jpe?g|webp)$/i.test(image.pathname))throw new WhopError('INVALID_REQUEST',400);
+          !/\.(png|jpe?g|webp)$/i.test(image.pathname))throw new WhopError('INVALID_REQUEST',400);
       }else if(!exact(p,['id'])||typeof p.id!=='string'||!uuid.test(p.id))throw new WhopError('INVALID_REQUEST',400);
       const receipt=await rpc('bud_site_design_command',{p_actor:session.hostId,p_discord:session.discordId,
         p_operation:body.operationId,p_kind:body.action,p_body:{...p,reason:body.reason.trim()}},secret,transport);
