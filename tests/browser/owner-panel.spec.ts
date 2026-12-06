@@ -80,7 +80,7 @@ test('lost redeem response retries the same operation, then refreshes wallet',as
 });
 test('routine code creation needs no typed confirmation; one-time code is removed when closing',async({page})=>{
  await setup(page);await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();await (await ownerNav(page)).getByRole('button',{name:'المفاتيح والمنح'}).click();
- await page.getByRole('button',{name:'مفتاح جديد',exact:true}).click();await expect(page.getByLabel('انتهاء الصلاحية')).toHaveCount(0);await expect(page.getByText('صلاحية المفتاح 3 أشهر من تاريخ إنشائه، وتُحدد تلقائيًا.')).toBeVisible();await page.getByRole('button',{name:'مراجعة إنشاء المفتاح'}).click();
+ await page.getByRole('button',{name:'مفتاح جديد',exact:true}).click();await expect(page.getByLabel('انتهاء الصلاحية')).toHaveCount(0);await expect(page.getByText('صلاحية المفتاح 3 أشهر من تاريخ إنشائه، وتُحدد تلقائيًا.')).toBeVisible();await page.getByRole('button',{name:'إنشاء المفتاح'}).click();
  await expect(page.getByLabel(/اكتب المعرّف/)).toHaveCount(0);
  await expect(page.locator('output.owner-secret')).toHaveText('BUD-ABCDEFGHIJKLMNOPQRSTUVWXYZ234567');await page.getByRole('dialog').getByRole('button',{name:'إغلاق',exact:true}).click();await expect(page.locator('output.owner-secret')).toHaveCount(0);
  expect(await page.evaluate(()=>JSON.stringify({...sessionStorage}))).not.toContain('BUD-ABCDEFGHIJKLMNOPQRSTUVWXYZ234567');

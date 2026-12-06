@@ -80,7 +80,7 @@ test('owner uploads, reviews and publishes a real gallery entry via existing con
  await expect(page.locator('#owner-design-imageUrl')).toHaveValue(asset);
  await page.locator('#owner-design-title').fill('تصميم تجريبي');
  await page.getByRole('checkbox',{name:'إظهار التصميم في الموقع بعد الحفظ'}).check();
- await page.getByRole('button',{name:'مراجعة الحفظ'}).click();
+ await page.getByRole('button',{name:'حفظ'}).click();
  await expect(page.getByRole('dialog')).toBeHidden();
  await expect(page.getByText('1 منشور من 1')).toBeVisible();
  await page.getByRole('button',{name:'العودة إلى البروفايل'}).click();

@@ -30,7 +30,7 @@ test('partner carousel is published-only and owner can manage entries through co
  await page.getByRole('button',{name:'لوحة المالك'}).click();
  await page.getByRole('navigation',{name:'أقسام لوحة المالك'}).getByRole('button',{name:/الشركاء/}).click();
  await expect(page.getByRole('heading',{name:'إضافة شريك'})).toBeVisible();
- await page.getByRole('button',{name:'مراجعة الحفظ'}).click();
+ await page.getByRole('button',{name:'حفظ'}).click();
  await expect(page.getByLabel('اسم الشريك')).toBeFocused();
  await expect(page.getByText('أدخل رابط صورة الشعار.',{exact:true})).toBeVisible();
  await page.getByLabel('اسم الشريك').fill('شريك بُعد');
@@ -41,11 +41,11 @@ test('partner carousel is published-only and owner can manage entries through co
  await page.getByLabel('رابط موقع الشريك (اختياري)').fill('');
  await page.getByLabel(/رابط الشعار/).fill('[شعار الشريك](https://www.image2url.com/r2/default/images/1793361580646-eea85d21-ee87-4f1e-8fac-dca697d07307.png)');
  await expect(page.getByLabel(/رابط الشعار/)).toHaveValue('https://www.image2url.com/r2/default/images/1793361580646-eea85d21-ee87-4f1e-8fac-dca697d07307.png');
- await page.getByRole('button',{name:'مراجعة الحفظ'}).click();
+ await page.getByRole('button',{name:'حفظ'}).click();
  await expect(page.getByText('شريك بُعد')).toBeVisible();
  await page.getByRole('button',{name:/شريك بُعد/}).click();
  await page.getByRole('checkbox',{name:'إظهار الشريك على الموقع بعد الحفظ'}).check();
- await page.getByRole('button',{name:'مراجعة الحفظ'}).click();
+ await page.getByRole('button',{name:'حفظ'}).click();
  await expect(page.getByText('1 منشور')).toBeVisible();
  await page.reload();
  await expect.poll(()=>publicCalls).toBe(2);
@@ -83,7 +83,7 @@ test('owner reauthentication returns to partners and retries the same operation 
  await page.getByRole('navigation',{name:'أقسام لوحة المالك'}).getByRole('button',{name:/الشركاء/}).click();
  await page.getByLabel('اسم الشريك').fill('شريك محفوظ');
  await page.getByLabel(/رابط الشعار/).fill('https://cdn.example.com/logo.png');
- await page.getByRole('button',{name:'مراجعة الحفظ'}).click();
+ await page.getByRole('button',{name:'حفظ'}).click();
  await page.getByRole('button',{name:'تأكيد الهوية عبر Discord'}).click();
  await expect(page.getByRole('heading',{name:'الشركاء',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'التحقق من العملية السابقة'}).click();
