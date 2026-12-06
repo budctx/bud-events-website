@@ -38,3 +38,9 @@
 @media(max-width:600px){.bud-design-grid,.bud-design-skeleton-grid{grid-template-columns:1fr;gap:16px}.bud-design-gallery-hint{font-size:12px;align-items:flex-start}.bud-design-tile{aspect-ratio:1.8;box-shadow:3px 4px 0 #333}.bud-design-tile-expand{opacity:1;transform:none}.bud-design-viewer{max-width:96vw;width:96vw}.bud-design-viewer-content{padding:10px}.bud-design-viewer-footer{align-items:stretch;flex-direction:column}.bud-design-viewer-navigation{margin-inline-start:0;justify-content:space-between}.bud-design-viewer-media{max-height:64dvh}.bud-design-viewer-media img{max-height:64dvh}}
 @media(hover:none){.bud-design-lens-mask{display:none}.bud-design-tile:hover{transform:none;box-shadow:3px 4px 0 #333}}
 @media(prefers-reduced-motion:reduce){.bud-design-tile,.bud-design-tile-expand{transition:none}.bud-design-skeleton{animation:none}}
+
+.bud-design-gallery-cta{margin-top:32px;padding:24px 28px;background:#fbb03b;border:2px solid #333;box-shadow:4px 5px 0 #333;border-radius:14px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+.bud-design-gallery-cta strong{font-size:19px;color:#333}.bud-design-gallery-cta p{margin:5px 0 0;font-size:13px;color:#4b3b23}
+.bud-design-gallery-cta a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 16px;flex:none;border-radius:9px;background:#333;color:#fff;font-weight:650;font-size:14px;text-decoration:none}
+.bud-design-gallery-cta a:hover{background:#4a4237}.bud-design-gallery-cta a:focus-visible{outline:3px solid #333;outline-offset:4px}
+@media(max-width:600px){.bud-design-gallery-cta{flex-direction:column;align-items:stretch;padding:18px;gap:16px}.bud-design-gallery-cta strong{font-size:17px}.bud-design-gallery-cta a{align-self:flex-start}}
