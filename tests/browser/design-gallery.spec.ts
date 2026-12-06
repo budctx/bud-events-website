@@ -44,7 +44,7 @@ test('gallery empty and network-error states never fabricate customer work',asyn
 });
 test('owner uploads, reviews and publishes a real gallery entry via existing confirmation workflow',async({page})=>{
  const ownerId='11111111-1111-4111-8111-111111111111';
- const owned:typeof items[number] & {sortOrder:number;visible:boolean}[]=[];
+ const owned:Array<(typeof items)[number]&{sortOrder:number;visible:boolean}>=[];
  const asset='https://cepmvqqrjcvhyzszqand.supabase.co/storage/v1/object/public/bud-site-designs/gallery/test.png';
  await page.route('**/api/auth?action=session',r=>r.fulfill(ok({id:ownerId,displayName:'مالك بُعد'})));
  await page.route('**/api/host',r=>r.fulfill(ok({credits:2,events:[],products:[],contentVersions:[]})));
