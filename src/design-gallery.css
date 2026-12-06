@@ -2,7 +2,7 @@
 .bud-design-gallery-hint{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;color:#5d584f;font-size:13px;line-height:1.8}
 .bud-design-count{flex:none;border:1px solid #ded4c0;border-radius:99px;padding:4px 12px;color:#514938;background:#fffcf5;font-size:12px}
 .bud-design-grid,.bud-design-skeleton-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.bud-design-tile{width:100%;min-width:0;aspect-ratio:1.65;display:block;position:relative;overflow:hidden;border:2px solid #333;border-radius:14px;padding:10px;background:#fffaf0;box-shadow:4px 5px 0 #333;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;cursor:zoom-in}
+.bud-design-tile{width:100%;min-width:0;aspect-ratio:2.1;display:block;position:relative;overflow:hidden;border:2px solid #333;border-radius:14px;padding:10px;background:#fffaf0;box-shadow:4px 5px 0 #333;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;cursor:zoom-in}
 .bud-design-tile:hover{transform:translateY(-3px);box-shadow:5px 9px 0 #333}
 .bud-design-tile:focus-visible{outline:3px solid #d68e0a;outline-offset:5px}
 .bud-design-lens{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:7px;background:#f3efe8}
@@ -16,7 +16,7 @@
 .bud-design-gallery-state h2{font-size:23px;margin:0}.bud-design-gallery-state p{color:#645e54;margin:0;max-width:40ch}
 .bud-design-gallery-state button{min-height:44px;display:flex;align-items:center;gap:8px;padding:9px 16px;border:2px solid #333;background:#fbb03b;border-radius:8px}
 .bud-design-gallery-state button svg{width:16px;height:16px}
-.bud-design-skeleton{aspect-ratio:1.65;border-radius:14px;background:linear-gradient(100deg,#f5eee3 10%,#fffdfa 35%,#f5eee3 60%);background-size:200% 100%;animation:bud-design-skeleton 1.6s ease infinite}
+.bud-design-skeleton{aspect-ratio:2.1;border-radius:14px;background:linear-gradient(100deg,#f5eee3 10%,#fffdfa 35%,#f5eee3 60%);background-size:200% 100%;animation:bud-design-skeleton 1.6s ease infinite}
 @keyframes bud-design-skeleton{to{background-position-x:-200%}}
 .bud-design-viewer{width:min(1200px,95vw);max-width:95vw;max-height:95dvh;overflow:auto;padding:0;border:2px solid #333;border-radius:16px;background:#f6f0e2;color:#333;box-shadow:8px 9px 0 #333}
 .bud-design-viewer::backdrop{background:#1a1716d9;backdrop-filter:blur(4px)}
@@ -35,7 +35,7 @@
 .bud-design-viewer-navigation button:disabled{opacity:.45}
 .bud-design-viewer :focus-visible{outline:3px solid #d68e0a;outline-offset:2px}
 @media(max-width:900px){.bud-design-grid,.bud-design-skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
-@media(max-width:600px){.bud-design-grid,.bud-design-skeleton-grid{grid-template-columns:1fr;gap:16px}.bud-design-gallery-hint{font-size:12px;align-items:flex-start}.bud-design-tile{aspect-ratio:1.8;box-shadow:3px 4px 0 #333}.bud-design-tile-expand{opacity:1;transform:none}.bud-design-viewer{max-width:96vw;width:96vw}.bud-design-viewer-content{padding:10px}.bud-design-viewer-footer{align-items:stretch;flex-direction:column}.bud-design-viewer-navigation{margin-inline-start:0;justify-content:space-between}.bud-design-viewer-media{max-height:64dvh}.bud-design-viewer-media img{max-height:64dvh}}
+@media(max-width:600px){.bud-design-grid,.bud-design-skeleton-grid{grid-template-columns:1fr;gap:16px}.bud-design-gallery-hint{font-size:12px;align-items:flex-start}.bud-design-tile{aspect-ratio:2.1;box-shadow:3px 4px 0 #333}.bud-design-tile-expand{opacity:1;transform:none}.bud-design-viewer{max-width:96vw;width:96vw}.bud-design-viewer-content{padding:10px}.bud-design-viewer-footer{align-items:stretch;flex-direction:column}.bud-design-viewer-navigation{margin-inline-start:0;justify-content:space-between}.bud-design-viewer-media{max-height:64dvh}.bud-design-viewer-media img{max-height:64dvh}}
 @media(hover:none){.bud-design-lens-mask{display:none}.bud-design-tile:hover{transform:none;box-shadow:3px 4px 0 #333}}
 @media(prefers-reduced-motion:reduce){.bud-design-tile,.bud-design-tile-expand{transition:none}.bud-design-skeleton{animation:none}}
 
