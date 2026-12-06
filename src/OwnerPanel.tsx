@@ -10,9 +10,10 @@ import type {OwnerData} from './owner-client';
 import {clearOwnerPending,readOwnerPending,saveOwnerPending} from './owner-pending';
 import type {PendingOwnerOperation} from './owner-pending';
 import {clearPublicPartnersCache} from './partners-client';
-import {Activity,ArrowRight,CalendarDays,ChevronLeft,FileClock,Gift,Handshake,KeyRound,LayoutDashboard,Menu,Plus,Receipt,RefreshCw,Search,Settings2,ShieldCheck,Users,X} from 'lucide-react';
+import {Activity,ArrowRight,CalendarDays,ChevronLeft,FileClock,Gift,Handshake,Images,KeyRound,LayoutDashboard,Menu,Plus,Receipt,RefreshCw,Search,Settings2,ShieldCheck,Users,X} from 'lucide-react';
 import {Empty,Health,Overview,OwnerTable,SearchResults,UserSummary,rowsOf} from './OwnerViews';
 import {PartnerManager} from './PartnerManager';
+import {DesignManager} from './DesignManager';
 import {BudSkeleton} from './BudUI';
 import './owner.css';
 const sections=[
@@ -27,6 +28,7 @@ const sections=[
  ['health','صحة النظام',Activity,'آخر حالة معروفة للخدمات والمعالجات.'],
  ['settings','الإعدادات',Settings2,'ملاحظاتك التشغيلية الداخلية.'],
  ['partners','الشركاء',Handshake,'أسماء الشركاء وشعاراتهم وروابطهم وظهورهم في الموقع.'],
+ ['designs','معرض التصاميم',Images,'أضف تصاميم بُعد، واستعرضها، وتحكم في ترتيبها ونشرها.'],
  ['search','البحث الموحد',Search,'ابحث في الحسابات والطلبات والفعاليات والمفاتيح.']
 ] as const;
 function tabKeys(event:React.KeyboardEvent<HTMLDivElement>){if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const tabs=Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role=tab]'));const index=tabs.indexOf(document.activeElement as HTMLButtonElement);if(index<0)return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:event.key==='ArrowLeft'?(index+1)%tabs.length:(index-1+tabs.length)%tabs.length;tabs[next]?.click();tabs[next]?.focus();}
@@ -49,7 +51,7 @@ export default function OwnerPanel({onClose,ownerId,ownerName="المالك",ini
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
  useEffect(()=>{const controller=new AbortController();const run=++generation.current;setData(null);setError('');setLoading(true);
   if(section==='search'&&search.trim().length<2){setLoading(false);return()=>controller.abort();}
-  void (section==='reviews'?ownerRequest<OwnerData>({action:'reviews',offset},controller.signal):section==='promos'?ownerRequest<OwnerData>({action:'promos',after:promoCursor},controller.signal):section==='partners'?ownerRequest<import('./PartnerManager').OwnerPartner[]>({action:'partners'},controller.signal).then(rows=>({rows} as unknown as OwnerData)):ownerRequest<OwnerData>({action:'view',section,search,offset},controller.signal)).then(v=>{if(run===generation.current&&!controller.signal.aborted){setData(v);if(section==='settings')setNote(String(v.rows?.find(r=>r.name==='operations_note')?.value??''));}}).catch(e=>{if(!controller.signal.aborted&&run===generation.current)setError(ownerError(e));}).finally(()=>{if(!controller.signal.aborted&&run===generation.current)setLoading(false);});
+  void (section==='reviews'?ownerRequest<OwnerData>({action:'reviews',offset},controller.signal):section==='promos'?ownerRequest<OwnerData>({action:'promos',after:promoCursor},controller.signal):section==='partners'?ownerRequest<import('./PartnerManager').OwnerPartner[]>({action:'partners'},controller.signal).then(rows=>({rows} as unknown as OwnerData)):section==='designs'?ownerRequest<import('./DesignManager').OwnerDesign[]>({action:'designs'},controller.signal).then(rows=>({rows} as unknown as OwnerData)):ownerRequest<OwnerData>({action:'view',section,search,offset},controller.signal)).then(v=>{if(run===generation.current&&!controller.signal.aborted){setData(v);if(section==='settings')setNote(String(v.rows?.find(r=>r.name==='operations_note')?.value??''));}}).catch(e=>{if(!controller.signal.aborted&&run===generation.current)setError(ownerError(e));}).finally(()=>{if(!controller.signal.aborted&&run===generation.current)setLoading(false);});
   return()=>controller.abort();
  },[section,search,offset,revision,promoCursor]);
  useEffect(()=>{if(!mobileNavOpen)return;const close=(event:KeyboardEvent)=>{if(event.key==='Escape'){setMobileNavOpen(false);mobileNavButton.current?.focus();}};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close);},[mobileNavOpen]);
@@ -119,6 +121,7 @@ export default function OwnerPanel({onClose,ownerId,ownerName="المالك",ini
     {section==='audit'&&<><div className="owner-tabs" role="tablist" onKeyDown={tabKeys} aria-label="سجلات الإدارة"><button role="tab" id="owner-audit-tab" aria-controls="owner-audit-records" aria-selected={listTab==='primary'} tabIndex={listTab==='primary'?0:-1} onClick={()=>setListTab('primary')}>العمليات الإدارية</button><button role="tab" id="owner-access-tab" aria-controls="owner-audit-records" aria-selected={listTab==='access'} tabIndex={listTab==='access'?0:-1} onClick={()=>setListTab('access')}>محاولات الوصول</button></div><div id="owner-audit-records" role="tabpanel" aria-labelledby={listTab==='primary'?'owner-audit-tab':'owner-access-tab'}><OwnerTable key={listTab} kind={listTab==='primary'?'audit':'accessEvents'} title={listTab==='primary'?'العمليات الإدارية':'محاولات الوصول'} rows={rowsOf(listTab==='primary'?data.rows:data.accessEvents)}/></div></>}
     {section==='health'&&<Health data={data}/>}
     {section==='partners'&&<PartnerManager partners={(data.rows??[]) as import('./PartnerManager').OwnerPartner[]} onConfirm={open}/>}
+    {section==='designs'&&<DesignManager designs={(data.rows??[]) as import('./DesignManager').OwnerDesign[]} onConfirm={open}/>}
     {section==='search'&&<SearchResults data={data} onUser={userOpen}/>}
     {section==='user'&&<><UserSummary data={data}/><div className="owner-user-tools"><button className="owner-text-button" onClick={()=>navigate('users')}><ArrowRight aria-hidden="true"/>كل المستخدمين</button><div><button className="owner-text-button danger" onClick={()=>open({kind:'restrict',payload:{hostId:search,suspended:true},title:'تقييد الاستخدام الجديد للحساب'})}>تقييد الاستخدام</button><button className="owner-text-button" onClick={()=>open({kind:'restrict',payload:{hostId:search,suspended:false},title:'رفع التقييد الإداري عن الحساب'})}>رفع التقييد</button></div></div><div className="owner-tabs" role="group" aria-label="نشاط المستخدم">{(['payments','history','events'] as const).map(tab=><button key={tab} aria-pressed={userTab===tab} onClick={()=>setUserTab(tab)}>{{payments:'المدفوعات',history:'المنح والاستردادات',events:'الفعاليات'}[tab]}</button>)}</div><OwnerTable key={userTab} kind={userTab} title={{payments:'مدفوعات المستخدم',history:'المنح والاستردادات',events:'فعاليات المستخدم'}[userTab]} rows={rowsOf(data[{payments:'orders',history:'grants',events:'events'}[userTab]])}/></>}
    </>}
