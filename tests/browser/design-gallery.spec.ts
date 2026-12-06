@@ -91,3 +91,32 @@ test('owner uploads, reviews and publishes a real gallery entry via existing con
  await page.goto('/designs');
  await expect(page.getByRole('button',{name:'عرض تصميم: تصميم تجريبي'})).toBeVisible();
 });
+
+for(const count of [1,2])test(`desktop showcase uses the available space for ${count} designs`,async({page})=>{
+ await page.route('**/api/owner?public=designs',route=>route.fulfill(ok(items.slice(0,count))));
+ await page.route('https://cdn.example.com/**',route=>route.fulfill({status:200,contentType:'image/png',body:oneByOne}));
+ await page.setViewportSize({width:1440,height:900});await page.goto('/designs');
+ const cards=page.locator('.bud-design-tile');await expect(cards).toHaveCount(count);
+ const card=await cards.first().boundingBox();
+ expect(card!.width).toBeGreaterThan(count===1?800:450);
+});
+
+for(const viewport of [{width:320,height:568},{width:390,height:844},{width:844,height:390},{width:1440,height:900}])test(`viewer keeps tall artwork and controls in view at ${viewport.width}x${viewport.height}`,async({page})=>{
+ const tall={...items[0],title:'عنوان تصميم طويل '.repeat(12),description:'وصف مفصل للتصميم '.repeat(80)};
+ await page.route('**/api/owner?public=designs',route=>route.fulfill(ok([tall,items[1]])));
+ await page.route('https://cdn.example.com/**',route=>route.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="2400"><rect width="600" height="2400" fill="#96a3d8"/></svg>'}));
+ await page.setViewportSize(viewport);await page.goto('/designs');
+ await page.locator('.bud-design-tile').first().click();
+ const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();
+ for(const locator of [dialog,page.getByRole('button',{name:'إغلاق المعاينة'}),page.getByRole('button',{name:'التصميم التالي'}),dialog.locator('.bud-design-viewer-media img')]){
+  const bounds=await locator.boundingBox();expect(bounds).toBeTruthy();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);expect(bounds!.y).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(viewport.width);
+  expect(bounds!.y+bounds!.height).toBeLessThanOrEqual(viewport.height);
+ }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.getByRole('button',{name:'التصميم التالي'}).click();
+ await expect(page.getByRole('dialog',{name:items[1].title})).toBeVisible();
+ await page.keyboard.press('Escape');await expect(dialog).toBeHidden();
+ await expect(page.locator('.bud-design-tile').first()).toBeFocused();
+});
