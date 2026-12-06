@@ -42,6 +42,14 @@ test('gallery empty and network-error states never fabricate customer work',asyn
  await page.reload();await expect(page.getByRole('heading',{name:'تعذر تحميل التصاميم'})).toBeVisible();
  await expect(page.getByRole('button',{name:/إعادة المحاولة/})).toBeVisible();
 });
+test('isolated preview displays an honest empty-state instead of a network error',async({page})=>{
+ await page.route('**/api/owner?public=designs',route=>route.fulfill({status:200,headers:{'X-Bud-Designs-Mode':'preview'},json:{code:'OK',data:[]}}));
+ await page.goto('/designs');
+ await expect(page.getByRole('heading',{name:'معاينة المعرض جاهزة'})).toBeVisible();
+ await expect(page.getByText('هذه معاينة للواجهة دون اتصال ببيانات الإنتاج.',{exact:false})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'تعذر تحميل التصاميم'})).toHaveCount(0);
+ await expect(page.locator('.bud-design-tile')).toHaveCount(0);
+});
 test('owner uploads, reviews and publishes a real gallery entry via existing confirmation workflow',async({page})=>{
  const ownerId='11111111-1111-4111-8111-111111111111';
  const owned:Array<(typeof items)[number]&{sortOrder:number;visible:boolean}>=[];
