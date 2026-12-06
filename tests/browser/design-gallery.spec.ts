@@ -1,0 +1,85 @@
+import {test,expect} from '@playwright/test';
+const oneByOne=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l4sAAAAASUVORK5CYII=','base64');
+const items=Array.from({length:6},(_,index)=>({id:`11111111-1111-4111-8111-${String(index+1).padStart(12,'0')}`,title:'تصميم '+(index+1),description:index===0?'عمل إبداعي لمجتمع بُعد.':'',imageUrl:`https://cdn.example.com/design-${index+1}.png`}));
+const ok=(data:unknown)=>({status:200,json:{code:'OK',data}});
+test('gallery displays three image-only cards per desktop row and opens a keyboard-accessible viewer',async({page})=>{
+ await page.route('**/api/owner?public=designs',route=>route.fulfill(ok(items)));
+ await page.route('https://cdn.example.com/**',route=>route.fulfill({status:200,contentType:'image/png',body:oneByOne}));
+ await page.setViewportSize({width:1440,height:900});await page.goto('/designs');
+ const cards=page.locator('.bud-design-tile');
+ await expect(cards).toHaveCount(6);
+ await expect(page.getByRole('heading',{name:'قريبًا'})).toHaveCount(0);
+ const a=await cards.nth(0).boundingBox(),b=await cards.nth(1).boundingBox(),c=await cards.nth(2).boundingBox(),d=await cards.nth(3).boundingBox();
+ expect(a&&b&&c&&d).toBeTruthy();
+ expect(Math.abs(a!.y-b!.y)).toBeLessThan(2);expect(Math.abs(a!.y-c!.y)).toBeLessThan(2);
+ expect(d!.y).toBeGreaterThan(a!.y+30);
+ await cards.first().click();
+ const dialog=page.getByRole('dialog',{name:'تصميم 1'});
+ await expect(dialog).toBeVisible();
+ await expect(dialog.getByText('عمل إبداعي لمجتمع بُعد.')).toBeVisible();
+ await page.keyboard.press('ArrowLeft');
+ await expect(page.getByRole('dialog',{name:'تصميم 2'})).toBeVisible();
+ await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toBeHidden();
+});
+test('gallery is one column and scroll-free horizontally on mobile',async({page})=>{
+ await page.route('**/api/owner?public=designs',route=>route.fulfill(ok(items)));
+ await page.route('https://cdn.example.com/**',route=>route.fulfill({status:200,contentType:'image/png',body:oneByOne}));
+ await page.setViewportSize({width:390,height:844});await page.goto('/designs');
+ const cards=page.locator('.bud-design-tile');await expect(cards).toHaveCount(6);
+ const first=await cards.nth(0).boundingBox(),second=await cards.nth(1).boundingBox();
+ expect(first&&second).toBeTruthy();expect(second!.y).toBeGreaterThan(first!.y);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await cards.first().tap();await expect(page.getByRole('dialog',{name:'تصميم 1'})).toBeVisible();
+ await page.getByRole('button',{name:'إغلاق المعاينة'}).click();
+ await expect(page.getByRole('dialog')).toBeHidden();
+});
+test('gallery empty and network-error states never fabricate customer work',async({page})=>{
+ await page.route('**/api/owner?public=designs',route=>route.fulfill(ok([])));
+ await page.goto('/designs');await expect(page.getByRole('heading',{name:'معرضنا قيد التجهيز'})).toBeVisible();
+ await expect(page.locator('.bud-design-tile')).toHaveCount(0);
+ await page.unroute('**/api/owner?public=designs');
+ await page.route('**/api/owner?public=designs',route=>route.fulfill({status:503,json:{code:'DESIGNS_UNAVAILABLE'}}));
+ await page.reload();await expect(page.getByRole('heading',{name:'تعذر تحميل التصاميم'})).toBeVisible();
+ await expect(page.getByRole('button',{name:/إعادة المحاولة/})).toBeVisible();
+});
+test('owner uploads, reviews and publishes a real gallery entry via existing confirmation workflow',async({page})=>{
+ const ownerId='11111111-1111-4111-8111-111111111111';
+ const owned:typeof items[number] & {sortOrder:number;visible:boolean}[]=[];
+ const asset='https://cepmvqqrjcvhyzszqand.supabase.co/storage/v1/object/public/bud-site-designs/gallery/test.png';
+ await page.route('**/api/auth?action=session',r=>r.fulfill(ok({id:ownerId,displayName:'مالك بُعد'})));
+ await page.route('**/api/host',r=>r.fulfill(ok({credits:2,events:[],products:[],contentVersions:[]})));
+ await page.route('**/api/owner?public=designs',r=>r.fulfill(ok(owned.filter(x=>x.visible))));
+ await page.route('https://cepmvqqrjcvhyzszqand.supabase.co/storage/v1/object/public/**',r=>r.fulfill({status:200,contentType:'image/png',body:oneByOne}));
+ await page.route('**/api/design-upload',r=>r.fulfill(ok({imageUrl:asset})));
+ await page.route('**/api/owner',r=>{
+  const body=r.request().postDataJSON();
+  if(body.action==='profile')return r.fulfill(ok({owner:true}));
+  if(body.action==='view')return r.fulfill(ok({rows:[],users:0,alerts:[]}));
+  if(body.action==='designs')return r.fulfill(ok(owned));
+  if(body.action==='designSave'){
+   owned.push({...body.payload,id:'44444444-4444-4444-8444-444444444444'});
+   return r.fulfill(ok({saved:true,replayed:false,id:owned[0].id}));
+  }
+  return r.fulfill(ok({}));
+ });
+ await page.goto('/events');
+ await page.locator('.platform-account-trigger').click();
+ await page.getByRole('menuitem',{name:'الملف الشخصي'}).click();
+ await page.getByRole('button',{name:'لوحة المالك'}).click();
+ await page.getByRole('navigation',{name:'أقسام لوحة المالك'}).getByRole('button',{name:'معرض التصاميم'}).click();
+ await expect(page.getByRole('heading',{name:'إضافة تصميم'})).toBeVisible();
+ await page.getByLabel('رفع صورة التصميم من الجهاز').setInputFiles({name:'test.png',mimeType:'image/png',buffer:oneByOne});
+ await expect(page.locator('#owner-design-imageUrl')).toHaveValue(asset);
+ await page.locator('#owner-design-title').fill('تصميم تجريبي');
+ await page.getByRole('checkbox',{name:'إظهار التصميم في الموقع بعد الحفظ'}).check();
+ await page.getByRole('button',{name:'مراجعة الحفظ'}).click();
+ const dialog=page.getByRole('dialog');
+ await dialog.getByLabel('سبب الإجراء').fill('نشر التصميم المعتمد');
+ await dialog.getByRole('checkbox').check();
+ await dialog.getByRole('button',{name:'تأكيد التنفيذ'}).click();
+ await dialog.getByRole('button',{name:'إغلاق',exact:true}).click();
+ await expect(page.getByText('1 منشور من 1')).toBeVisible();
+ await page.getByRole('button',{name:'العودة إلى البروفايل'}).click();
+ await page.goto('/designs');
+ await expect(page.getByRole('button',{name:'عرض تصميم: تصميم تجريبي'})).toBeVisible();
+});
