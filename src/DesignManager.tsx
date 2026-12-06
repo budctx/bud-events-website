@@ -36,7 +36,7 @@ export function DesignManager({designs,onConfirm}:{designs:OwnerDesign[];onConfi
   setUploading(true);
   try{
    const data=new FormData();data.set('file',file);
-   const response=await fetch('/api/design-upload',{method:'POST',credentials:'same-origin',body:data});
+   const response=await fetch('/api/owner?upload=design',{method:'POST',credentials:'same-origin',body:data});
    const result:unknown=await response.json().catch(()=>null);
    const reply=result&&typeof result==='object'&&!Array.isArray(result)?result as {code?:unknown;data?:{imageUrl?:unknown}}:{};
    if(!response.ok||reply.code!=='OK'||typeof reply.data?.imageUrl!=='string')throw new Error(reply.code==='IMAGE_TOO_LARGE'?'الحجم أكبر من المسموح.':reply.code==='DISCORD_AUTH_REQUIRED'?'انتهت الجلسة. سجّل دخولك مجددًا قبل الرفع.':reply.code==='OWNER_REQUIRED'?'رفع التصاميم متاح لمالك المنصة فقط.':'تعذر رفع الصورة الآن. أعد المحاولة.');
