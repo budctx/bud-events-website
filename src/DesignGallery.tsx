@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Expand,Images,RefreshCw,X} from 'lucide-react';
 import {BudDialog} from './BudUI';
 import {DesignLens} from './DesignLens';
+import {supportUrl} from './FooterContent';
 import './design-gallery.css';
 
 export type PublicDesign={id:string;title:string;imageUrl:string;description:string};
@@ -53,6 +54,7 @@ export default function DesignGallery(){
        <span className="bud-design-tile-expand" aria-hidden="true"><Expand size={16}/></span>
      </button>)}
     </div>
+    <div className="bud-design-gallery-cta"><div><strong>عندك فكرة تستحق تصميمًا مختلفًا؟</strong><p>خلّ مجتمعك يشوفها بأفضل صورة.</p></div><a href={supportUrl} target="_blank" rel="noopener noreferrer">تواصل معنا <ArrowLeft aria-hidden="true" size={17}/></a></div>
    </>}
    <BudDialog open={current!==null} onClose={()=>setSelected(null)} titleId="bud-design-viewer-title" className="bud-design-viewer">
     {current&&<div className="bud-design-viewer-content" dir="rtl">
