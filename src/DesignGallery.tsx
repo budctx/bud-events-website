@@ -12,7 +12,7 @@ function isDesign(value:unknown):value is PublicDesign{
  return typeof x.id==='string'&&typeof x.title==='string'&&typeof x.imageUrl==='string'&&/^https:\/\//.test(x.imageUrl)&&typeof x.description==='string';
 }
 async function loadDesigns(signal:AbortSignal):Promise<{items:PublicDesign[];previewOnly:boolean}>{
- const response=await fetch('/api/owner?public=designs',{credentials:'omit',signal});
+ const response=await fetch('/api/owner?public=designs',{credentials:'same-origin',signal});
  if(!response.ok)throw new Error('DESIGNS_UNAVAILABLE');
  const result:unknown=await response.json();
  if(!result||typeof result!=='object'||Array.isArray(result))throw new Error('DESIGNS_UNAVAILABLE');
