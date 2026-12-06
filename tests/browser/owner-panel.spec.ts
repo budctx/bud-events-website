@@ -78,10 +78,10 @@ test('lost redeem response retries the same operation, then refreshes wallet',as
  await expect(page.getByRole('button',{name:'تأكيد',exact:true})).toBeVisible();await page.getByRole('dialog').getByRole('button',{name:'إغلاق',exact:true}).click();await page.locator('.platform-account-trigger').click();await page.getByRole('menuitem',{name:'استرداد مفتاح',exact:true}).click();await page.getByRole('button',{name:'تأكيد',exact:true}).click();
  await expect(page.locator('.bud-toast[data-tone=success]')).toContainText('تم استرداد المفتاح');expect(requests).toHaveLength(2);expect(requests[0]).toEqual(requests[1]);
 });
-test('owner mutation requires reason and confirmation; one-time code is removed when closing',async({page})=>{
+test('routine code creation needs no typed confirmation; one-time code is removed when closing',async({page})=>{
  await setup(page);await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();await (await ownerNav(page)).getByRole('button',{name:'المفاتيح والمنح'}).click();
- await page.getByRole('button',{name:'مفتاح جديد',exact:true}).click();await expect(page.getByLabel('انتهاء الصلاحية')).toHaveCount(0);await expect(page.getByText('صلاحية المفتاح 3 أشهر من تاريخ إنشائه، وتُحدد تلقائيًا.')).toBeVisible();await page.getByRole('button',{name:'مراجعة إنشاء المفتاح'}).click();
- await expect(page.getByRole('button',{name:'تأكيد التنفيذ'})).toBeDisabled();await page.getByLabel('سبب الإجراء').fill('هدية للمجتمع');await page.getByRole('checkbox').check();await page.getByRole('button',{name:'تأكيد التنفيذ'}).click();
+ await page.getByRole('button',{name:'مفتاح جديد',exact:true}).click();await expect(page.getByLabel('انتهاء الصلاحية')).toHaveCount(0);await expect(page.getByText('صلاحية المفتاح 3 أشهر من تاريخ إنشائه، وتُحدد تلقائيًا.')).toBeVisible();await page.getByRole('button',{name:'إنشاء المفتاح'}).click();
+ await expect(page.getByLabel(/اكتب المعرّف/)).toHaveCount(0);
  await expect(page.locator('output.owner-secret')).toHaveText('BUD-ABCDEFGHIJKLMNOPQRSTUVWXYZ234567');await page.getByRole('dialog').getByRole('button',{name:'إغلاق',exact:true}).click();await expect(page.locator('output.owner-secret')).toHaveCount(0);
  expect(await page.evaluate(()=>JSON.stringify({...sessionStorage}))).not.toContain('BUD-ABCDEFGHIJKLMNOPQRSTUVWXYZ234567');
 });
@@ -96,8 +96,8 @@ test('uncertain administrative grant remains the same operation after closing th
  });
  await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();await (await ownerNav(page)).getByRole('button',{name:'المفاتيح والمنح'}).click();
  await page.getByRole('button',{name:'منحة إدارية',exact:true}).click();await page.getByLabel('معرّف الحساب الموثق').fill(id);await page.getByRole('button',{name:'مراجعة المنحة'}).click();
- await page.getByLabel('سبب الإجراء').fill('منحة يجب ألا تتكرر');await page.getByRole('checkbox').check();await page.getByRole('button',{name:'تأكيد التنفيذ'}).click();
- await expect(page.getByLabel('سبب الإجراء')).toBeDisabled();
+ await page.getByLabel(/اكتب المعرّف/).fill(id);await page.getByRole('button',{name:'تأكيد التنفيذ'}).click();
+ await expect(page.getByLabel(/اكتب المعرّف/)).toBeDisabled();
  await page.getByRole('dialog').getByRole('button',{name:'إغلاق',exact:true}).click();await page.reload();
  await page.locator('.platform-account-trigger').click();await page.getByRole('menuitem',{name:'الملف الشخصي'}).click();await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();
  await page.getByRole('button',{name:'التحقق من العملية السابقة',exact:true}).click();
@@ -119,9 +119,9 @@ test('an absent grant receipt retries the original frozen payload rather than op
   requests.push(body);return requests.length===1?r.abort('connectionfailed'):r.fulfill(ok({id,replayed:false}));
  });
  await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();await (await ownerNav(page)).getByRole('button',{name:'المفاتيح والمنح'}).click();
- await page.getByRole('button',{name:'منحة إدارية',exact:true}).click();await page.getByLabel('معرّف الحساب الموثق').fill(id);await page.getByRole('button',{name:'مراجعة المنحة'}).click();await page.getByLabel('سبب الإجراء').fill('الطلب الأصلي');await page.getByRole('checkbox').check();await page.getByRole('button',{name:'تأكيد التنفيذ'}).click();
- await expect(page.getByLabel('سبب الإجراء')).toBeDisabled();await page.getByRole('dialog').getByRole('button',{name:'إغلاق',exact:true}).click();
- await page.getByRole('button',{name:'مراجعة المنحة'}).click();await expect(page.getByLabel('سبب الإجراء')).toHaveValue('الطلب الأصلي');await page.getByRole('button',{name:'تأكيد التنفيذ'}).click();
+ await page.getByRole('button',{name:'منحة إدارية',exact:true}).click();await page.getByLabel('معرّف الحساب الموثق').fill(id);await page.getByRole('button',{name:'مراجعة المنحة'}).click();await page.getByLabel(/اكتب المعرّف/).fill(id);await page.getByRole('button',{name:'تأكيد التنفيذ'}).click();
+ await expect(page.getByLabel(/اكتب المعرّف/)).toBeDisabled();await page.getByRole('dialog').getByRole('button',{name:'إغلاق',exact:true}).click();
+ await page.getByRole('button',{name:'مراجعة المنحة'}).click();await expect(page.getByLabel(/اكتب المعرّف/)).toHaveValue(id);await page.getByRole('button',{name:'تأكيد التنفيذ'}).click();
  await expect(page.getByRole('dialog').getByRole('status').filter({hasText:'تمت العملية'})).toContainText('تمت العملية');expect(requests).toHaveLength(2);expect(requests[0]).toEqual(requests[1]);
 });
 test('unavailable tab storage blocks administrative dispatch before a mutation is sent',async({page})=>{
@@ -129,7 +129,7 @@ test('unavailable tab storage blocks administrative dispatch before a mutation i
  await page.route('**/api/owner',r=>{const body=r.request().postDataJSON();if(body.action==='profile')return r.fulfill(ok({owner:true}));if(body.action==='view')return r.fulfill(ok({rows:[]}));mutations++;return r.fulfill(ok({id,replayed:false}));});
  await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();await (await ownerNav(page)).getByRole('button',{name:'المفاتيح والمنح'}).click();
  await page.evaluate(()=>{Object.defineProperty(window,'sessionStorage',{value:{getItem:()=>null,setItem:()=>{throw Error('fixture disabled storage');},removeItem:()=>{}}});});
- await page.getByRole('button',{name:'منحة إدارية',exact:true}).click();await page.getByLabel('معرّف الحساب الموثق').fill(id);await page.getByRole('button',{name:'مراجعة المنحة'}).click();await page.getByLabel('سبب الإجراء').fill('لا يرسل دون مرجع');await page.getByRole('checkbox').check();await page.getByRole('button',{name:'تأكيد التنفيذ'}).click();
+ await page.getByRole('button',{name:'منحة إدارية',exact:true}).click();await page.getByLabel('معرّف الحساب الموثق').fill(id);await page.getByRole('button',{name:'مراجعة المنحة'}).click();await page.getByLabel(/اكتب المعرّف/).fill(id);await page.getByRole('button',{name:'تأكيد التنفيذ'}).click();
  await expect(page.getByRole('dialog').getByRole('alert')).toContainText('لم يُرسل الطلب');expect(mutations).toBe(0);
 });
 
@@ -206,8 +206,8 @@ test('owner review actions confirm irreversible deletion and refresh the list',a
  await expect(remove).toBeVisible();
  await expect(page.getByRole('button',{name:'إخفاء التقييم عن الجمهور'})).toHaveCount(0);
  page.once('dialog',async dialog=>{
-  expect(dialog.message()).toContain('لا يمكن استرجاعه');
-  await dialog.accept();
+  expect(dialog.message()).toContain('لا يمكن التراجع عنه');
+  await dialog.accept('حذف');
  });
  await remove.click();
  await expect(remove).toHaveCount(0);
@@ -215,4 +215,13 @@ test('owner review actions confirm irreversible deletion and refresh the list',a
  expect(calls).toHaveLength(1);
  expect(calls[0]).toMatchObject({action:'reviewDelete',confirmed:true,payload:{id}});
  expect(calls[0].payload.status).toBeUndefined();
+});
+
+test('grant and restriction require the exact target while lifting restriction saves directly',async({page})=>{
+ await setup(page);const sent:any[]=[];
+ await page.route('**/api/owner',r=>{const b=r.request().postDataJSON();if(b.action==='profile')return r.fulfill(ok({owner:true}));if(b.action==='view')return r.fulfill(ok({rows:b.section==='users'?[{id,name:'مستخدم تجريبي'}]:[]}));sent.push(b);return r.fulfill(ok({id,replayed:false}));});
+ await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();await (await ownerNav(page)).getByRole('button',{name:'المستخدمون',exact:true}).click();await page.getByRole('button',{name:'فتح ملف المستخدم'}).click();
+ await page.getByRole('button',{name:'تقييد الاستخدام',exact:true}).click();const confirm=page.getByRole('button',{name:'تأكيد التنفيذ'});await expect(confirm).toBeDisabled();await page.getByLabel(/اكتب المعرّف/).fill('wrong');await expect(confirm).toBeDisabled();expect(sent).toHaveLength(0);await page.getByLabel(/اكتب المعرّف/).fill(id);await confirm.click();await expect.poll(()=>sent.length).toBe(1);await page.getByRole('dialog').getByRole('button',{name:'إغلاق',exact:true}).click();
+ await page.getByRole('button',{name:'رفع التقييد',exact:true}).click();await expect.poll(()=>sent.length).toBe(2);await expect(page.getByRole('dialog')).toBeHidden();expect(sent[1]).toMatchObject({action:'restrict',payload:{hostId:id,suspended:false}});
+ await page.getByRole('button',{name:'منحة إدارية',exact:true}).click();await page.getByRole('button',{name:'مراجعة المنحة'}).click();await expect(confirm).toBeDisabled();await page.getByLabel(/اكتب المعرّف/).fill(id);await confirm.click();await expect.poll(()=>sent.length).toBe(3);
 });

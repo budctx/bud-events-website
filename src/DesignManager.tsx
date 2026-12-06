@@ -67,7 +67,7 @@ export function DesignManager({designs,onConfirm}:{designs:OwnerDesign[];onConfi
      <label>وصف اختياري <span className="owner-design-field-help">يظهر داخل المعاينة الكاملة فقط</span><textarea id="owner-design-description" value={draft.description} maxLength={280} rows={3} onChange={e=>change('description',e.target.value)} placeholder="ما الذي يميز هذا العمل؟"/><small>{draft.description.length}/280</small>{fieldError('description')}</label>
      <label>ترتيب الظهور<input id="owner-design-sortOrder" type="number" min={0} max={999} value={Number.isNaN(draft.sortOrder)?'':draft.sortOrder} onChange={e=>change('sortOrder',e.target.value===''?NaN:Number(e.target.value))} aria-invalid={show('sortOrder')}/>{fieldError('sortOrder')}</label>
      <label className="owner-design-visible"><input type="checkbox" checked={draft.visible} onChange={e=>change('visible',e.target.checked)}/> إظهار التصميم في الموقع بعد الحفظ</label>
-     <div className="owner-actions"><button className="owner-button primary" type="submit" disabled={uploading}><Save aria-hidden="true"/> مراجعة الحفظ</button>{draft.id&&<button className="owner-button" type="button" onClick={()=>onConfirm({kind:'designDelete',payload:{id:draft.id},title:'حذف التصميم '+draft.title})}><Trash2 aria-hidden="true"/> حذف</button>}</div>
+     <div className="owner-actions"><button className="owner-button primary" type="submit" disabled={uploading}><Save aria-hidden="true"/> حفظ</button>{draft.id&&<button className="owner-button" type="button" onClick={()=>onConfirm({kind:'designDelete',payload:{id:draft.id},title:'حذف التصميم '+draft.title})}><Trash2 aria-hidden="true"/> حذف</button>}</div>
     </form>
    </div>
    <div className="owner-card owner-design-list">
