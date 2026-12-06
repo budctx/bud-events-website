@@ -29,7 +29,7 @@ test('gallery is one column and scroll-free horizontally on mobile',async({page}
  const first=await cards.nth(0).boundingBox(),second=await cards.nth(1).boundingBox();
  expect(first&&second).toBeTruthy();expect(second!.y).toBeGreaterThan(first!.y);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
- await cards.first().tap();await expect(page.getByRole('dialog',{name:'تصميم 1'})).toBeVisible();
+ await cards.first().click();await expect(page.getByRole('dialog',{name:'تصميم 1'})).toBeVisible();
  await page.getByRole('button',{name:'إغلاق المعاينة'}).click();
  await expect(page.getByRole('dialog')).toBeHidden();
 });
