@@ -120,3 +120,13 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:844,
  await page.keyboard.press('Escape');await expect(dialog).toBeHidden();
  await expect(page.locator('.bud-design-tile').first()).toBeFocused();
 });
+
+test('single banner viewer follows artwork height without empty screen or disabled navigation',async({page})=>{
+ await page.route('**/api/owner?public=designs',r=>r.fulfill(ok([{...items[0],description:''}])));
+ await page.route('https://cdn.example.com/**',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500"><rect width="1200" height="500" fill="#96a3d8"/></svg>'}));
+ await page.setViewportSize({width:390,height:844});await page.goto('/designs');await page.locator('.bud-design-tile').click();
+ const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();
+ expect((await dialog.boundingBox())!.height).toBeLessThan(300);
+ await expect(dialog.getByRole('button',{name:'التصميم التالي'})).toHaveCount(0);
+ await expect(dialog.getByRole('button',{name:'التصميم السابق'})).toHaveCount(0);
+});

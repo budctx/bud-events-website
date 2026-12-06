@@ -63,10 +63,10 @@ export default function DesignGallery(){
       <div className="bud-design-viewer-media" onTouchStart={event=>{swipe.current=event.touches[0]?.clientX??null;}} onTouchEnd={event=>{if(swipe.current===null)return;const delta=event.changedTouches[0]?.clientX-swipe.current;swipe.current=null;if(Math.abs(delta)>60)next(delta<0?1:-1);}}>
         <img src={current.imageUrl} alt={current.title} referrerPolicy="no-referrer"/>
       </div>
-      <div className="bud-design-viewer-footer">
+      {(current.description||items.length>1)&&<div className="bud-design-viewer-footer">
        {current.description&&<p>{current.description}</p>}
-       <div className="bud-design-viewer-navigation"><button type="button" onClick={()=>next(-1)} aria-label="التصميم السابق" disabled={items.length<2}><ArrowRight aria-hidden="true"/> السابق</button><button type="button" onClick={()=>next(1)} aria-label="التصميم التالي" disabled={items.length<2}>التالي <ArrowLeft aria-hidden="true"/></button></div>
-      </div>
+       {items.length>1&&<div className="bud-design-viewer-navigation"><button type="button" onClick={()=>next(-1)} aria-label="التصميم السابق" disabled={items.length<2}><ArrowRight aria-hidden="true"/> السابق</button><button type="button" onClick={()=>next(1)} aria-label="التصميم التالي" disabled={items.length<2}>التالي <ArrowLeft aria-hidden="true"/></button></div>}
+      </div>}
      </div>}
    </BudDialog>
  </section>;
