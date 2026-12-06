@@ -33,10 +33,12 @@ const sections=[
 ] as const;
 function tabKeys(event:React.KeyboardEvent<HTMLDivElement>){if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const tabs=Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role=tab]'));const index=tabs.indexOf(document.activeElement as HTMLButtonElement);if(index<0)return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:event.key==='ArrowLeft'?(index+1)%tabs.length:(index-1+tabs.length)%tabs.length;tabs[next]?.click();tabs[next]?.focus();}
 type Action={kind:string;payload:Record<string,unknown>;title:string};
+function verificationFor(action:Action|null){if(!action)return '';if(action.kind==='grant'||action.kind==='restrict'&&action.payload.suspended===true)return String(action.payload.hostId);if(action.kind==='recoverPayment')return String(action.payload.orderId);return '';}
+const needsSimpleConfirmation=(action:Action)=>['partnerDelete','designDelete','suspendCode','promoPause'].includes(action.kind);
 export default function OwnerPanel({onClose,ownerId,ownerName="المالك",initialReturn}:{onClose:()=>void;ownerId:string;ownerName?:string;initialReturn?:OwnerReturn|null}){
  const [section,setSection]=useState<string>(initialReturn?.section??'overview'),[query,setQuery]=useState(initialReturn?.search??''),[search,setSearch]=useState(initialReturn?.search??''),[offset,setOffset]=useState(initialReturn?.offset??0),[revision,setRevision]=useState(0);
  const [data,setData]=useState<OwnerData|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[busy,setBusy]=useState(false),[reauth,setReauth]=useState(false);
- const [action,setAction]=useState<Action|null>(null),[reason,setReason]=useState(''),[checked,setChecked]=useState(false),[notice,setNoticeText]=useState(''),[secret,setSecret]=useState('');
+ const [action,setAction]=useState<Action|null>(null),[reason,setReason]=useState(''),[verification,setVerification]=useState(''),[notice,setNoticeText]=useState(''),[secret,setSecret]=useState('');
  const [noticeTone,setNoticeTone]=useState<'info'|'success'|'warning'|'danger'>('info');
  const setNotice=(text:string,tone:typeof noticeTone='info')=>{setNoticeText(text);setNoticeTone(tone);};
  const [qty,setQty]=useState('1'),[maxUses,setMaxUses]=useState('1'),[target,setTarget]=useState(''),[note,setNote]=useState('');
@@ -58,17 +60,19 @@ export default function OwnerPanel({onClose,ownerId,ownerName="المالك",ini
  const navigate=(next:string)=>{setMobileNavOpen(false);setSection(next);setPromoCursor(null);setSearch('');setQuery('');setOffset(0);setNotice('');setComposer(null);setListTab('primary');};
  const restorePending=()=>{
   const saved=pendingRef.current??readOwnerPending(ownerId);if(!saved)return;
-  pendingRef.current=saved;setPending(saved);setAction({kind:saved.kind,payload:saved.payload,title:saved.title});setReason(saved.reason);setChecked(true);setSecret('');setReauth(false);
+  pendingRef.current=saved;setPending(saved);setAction({kind:saved.kind,payload:saved.payload,title:saved.title});setReason(saved.reason);setVerification(verificationFor({kind:saved.kind,payload:saved.payload,title:saved.title}));setSecret('');setReauth(false);
   setNotice('سنتحقق من إيصال العملية السابقة قبل إعادة إرسال الطلب نفسه.');operation.current=saved.operationId;dialog.current?.showModal();
  };
  const open=(next:Action)=>{
   if(pendingRef.current||readOwnerPending(ownerId)){restorePending();return;}
-  setAction(next);setReason('');setChecked(false);setNotice('');setSecret('');setReauth(false);operation.current=crypto.randomUUID();dialog.current?.showModal();
+  setAction(next);setReason(next.title);setVerification('');setNotice('');setSecret('');setReauth(false);operation.current=crypto.randomUUID();
+  if(verificationFor(next)||needsSimpleConfirmation(next))dialog.current?.showModal();
+  else void submit(next);
  };
- const submit=async()=>{if(locked.current||!action||!checked||reason.trim().length<3)return;locked.current=true;setBusy(true);setNotice('');setReauth(false);
+ const submit=async(direct?:Action)=>{const chosen=direct??action;if(locked.current||!chosen||!direct&&!pendingRef.current&&verificationFor(chosen)&&verification.trim()!==verificationFor(chosen))return;locked.current=true;setBusy(true);setNotice('');setReauth(false);
   const previous=pendingRef.current;
   try{
-   const saved=previous??{ownerId,operationId:operation.current!,kind:action.kind,payload:action.payload,reason:reason.trim(),title:action.title};
+   const saved=previous??{ownerId,operationId:operation.current!,kind:chosen.kind,payload:chosen.payload,reason:direct?chosen.title:reason.trim()||chosen.title,title:chosen.title};
    if(!previous){if(!saveOwnerPending(saved))throw new HostClientError('OWNER_PENDING_NOT_SAVED',0);pendingRef.current=saved;setPending(saved);}
    let result:OwnerData|undefined;
    if(previous){
@@ -78,12 +82,12 @@ export default function OwnerPanel({onClose,ownerId,ownerName="المالك",ini
    result??=await ownerRequest<OwnerData>({action:saved.kind,payload:saved.payload,operationId:saved.operationId,reason:saved.reason,confirmed:true});
    clearOwnerPending(ownerId,saved.operationId);pendingRef.current=null;if(!alive.current)return;setPending(null);
    if(saved.kind==='partnerSave'||saved.kind==='partnerDelete')clearPublicPartnersCache();
-   if(typeof result.code==='string'){setSecret(result.code);setNotice('احفظ المفتاح الآن. يُعرض مرة واحدة فقط.','warning');}
+   if(typeof result.code==='string'){dialog.current?.showModal();setSecret(result.code);setNotice('احفظ المفتاح الآن. يُعرض مرة واحدة فقط.','warning');}
    else{setNotice(saved.kind==='createCode'&&result.replayed===true?`تم تأكيد إنشاء المفتاح السابق دون تكراره. لا يمكن إعادة عرض نصه؛ يمكنك إيقافه من سجل المفاتيح. المرجع: ${String(result.id??'')}`:result.verified===true?'تم التحقق من الدفعة لدى Whop دون إضافة رصيد.':result.replayed===true?'تم تأكيد إيصال العملية السابقة دون تكرارها.':'تمت العملية وسُجلت في سجل العمليات.','success');}
    setAction(null);setRevision(v=>v+1);
   }catch(e){
    if(!previous&&e instanceof HostClientError&&!['OWNER_REAUTH_REQUIRED','DISCORD_AUTH_REQUIRED'].includes(e.code)&&[400,401,403,429].includes(e.status)){clearOwnerPending(ownerId);pendingRef.current=null;if(alive.current)setPending(null);}
-   if(alive.current){setNotice(ownerError(e),'danger');setReauth(e instanceof HostClientError&&['OWNER_REAUTH_REQUIRED','DISCORD_AUTH_REQUIRED'].includes(e.code));}
+   if(alive.current){dialog.current?.showModal();setNotice(ownerError(e),'danger');setReauth(e instanceof HostClientError&&['OWNER_REAUTH_REQUIRED','DISCORD_AUTH_REQUIRED'].includes(e.code));}
   }
   finally{locked.current=false;if(alive.current)setBusy(false);}
  };
@@ -131,10 +135,11 @@ export default function OwnerPanel({onClose,ownerId,ownerName="المالك",ini
    </div>
   </div>
   <dialog ref={dialog} className="owner-modal" onClose={() => setSecret('')} aria-labelledby="owner-confirm-title" onCancel={e=>{if(busy)e.preventDefault();}}><form onSubmit={e=>{e.preventDefault();void submit();}}><h2 id="owner-confirm-title">{action?.title??'إيصال العملية'}</h2>
-   {action&&<><label>سبب الإجراء<textarea required minLength={3} maxLength={300} value={reason} disabled={busy||!!pending} onChange={e=>setReason(e.target.value)}/></label><p>لا تُدخل كلمات مرور أو مفاتيح سرية في السبب.</p><label className="owner-check"><input type="checkbox" checked={checked} disabled={busy||!!pending} onChange={e=>setChecked(e.target.checked)}/>راجعت الإجراء والحساب المستهدف وأؤكد تنفيذه.</label></>}
+   {action&&verificationFor(action)&&<label>اكتب المعرّف التالي لتأكيد الإجراء: <bdi>{verificationFor(action)}</bdi><input dir="ltr" required autoComplete="off" value={verification} disabled={busy||!!pending} onChange={e=>setVerification(e.target.value)}/></label>}
+   {action&&!verificationFor(action)&&<p>هل تريد تنفيذ هذا الإجراء؟</p>}
    <BudNotice tone={reauth?'warning':noticeTone} persistent={!!pending||!!secret||reauth}>{notice}</BudNotice>{secret&&<><output className="owner-secret" dir="ltr">{secret}</output><button className="owner-button" type="button" onClick={()=>{void navigator.clipboard.writeText(secret).then(()=>setNotice('نُسخ المفتاح. احفظه في مكان آمن.','success')).catch(()=>setNotice('تعذر النسخ. انسخ المفتاح الظاهر يدويًا.','danger'));}}>نسخ المفتاح</button></>}
    {reauth&&<button className="owner-button" type="button" disabled={busy} onClick={()=>{if(!saveOwnerReturn({ownerId,section,search,offset})){setNotice('تعذر حفظ مسار العودة في هذا التبويب. لم يبدأ التحقق.','danger');return;}setBusy(true);void signInHost({page:'home',locale:'ar'}).catch(e=>{clearOwnerReturn();setBusy(false);setNotice(ownerError(e),'danger');});}}>تأكيد الهوية عبر Discord</button>}
-   <div className="owner-actions">{action&&<button className="owner-button primary" disabled={busy||!checked||reason.trim().length<3}>{busy?'جارٍ التحقق…':'تأكيد التنفيذ'}</button>}<button className="owner-button" type="button" disabled={busy} onClick={()=>{dialog.current?.close();setSecret('');}}>إغلاق</button></div>
+   <div className="owner-actions">{action&&<button className="owner-button primary" disabled={busy||!!verificationFor(action)&&verification.trim()!==verificationFor(action)}>{busy?'جارٍ التحقق…':'تأكيد التنفيذ'}</button>}<button className="owner-button" type="button" disabled={busy} onClick={()=>{dialog.current?.close();setSecret('');}}>إغلاق</button></div>
   </form></dialog>
  </section>;
 }

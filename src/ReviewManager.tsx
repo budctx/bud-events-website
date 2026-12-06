@@ -5,7 +5,7 @@ export function ReviewManager({rows,onNext,onBack,offset,onRefresh}:{rows:Row[];
  const [busy,setBusy]=useState<string|null>(null),[error,setError]=useState(''),[copied,setCopied]=useState(false);
  const selected=rows.filter(row=>typeof row.featured_rank==='number').length;
  const remove=async(id:string)=>{
-  if(busy||!window.confirm('حذف هذا التقييم نهائيًا؟ سيُحذف من قاعدة البيانات ومن جميع صفحات الموقع، ولا يمكن استرجاعه.'))return;
+  if(busy||window.prompt('حذف هذا التقييم نهائيًا لا يمكن التراجع عنه. اكتب حذف للتأكيد:')?.trim()!=='حذف')return;
   setBusy(id);setError('');
   try{
    const response=await fetch('/api/owner',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
