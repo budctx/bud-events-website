@@ -93,3 +93,6 @@
 .owner-review-management .owner-button.danger{color:#a52d2d;border-color:#e8bbbb;background:#fff8f8}
 .owner-review-management .owner-button.danger:hover:not(:disabled){color:#872323;background:#ffeded;border-color:#dba3a3}
 .owner-review-management .owner-button.danger:focus-visible{outline:3px solid #a52d2d;outline-offset:2px}
+
+/* Compact icon actions keep a touch-safe target on coarse pointers. */
+@media(pointer:coarse){.owner-shell .owner-icon-button{min-width:44px;min-height:44px}.owner-row-actions{gap:6px}}
