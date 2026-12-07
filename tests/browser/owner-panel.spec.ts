@@ -225,3 +225,13 @@ test('grant and restriction require the exact target while lifting restriction s
  await page.getByRole('button',{name:'رفع التقييد',exact:true}).click();await expect.poll(()=>sent.length).toBe(2);await expect(page.getByRole('dialog')).toBeHidden();expect(sent[1]).toMatchObject({action:'restrict',payload:{hostId:id,suspended:false}});
  await page.getByRole('button',{name:'منحة إدارية',exact:true}).click();await page.getByRole('button',{name:'مراجعة المنحة'}).click();await expect(confirm).toBeDisabled();await page.getByLabel(/اكتب المعرّف/).fill(id);await confirm.click();await expect.poll(()=>sent.length).toBe(3);
 });
+
+for(const viewport of [{width:390,height:844},{width:1440,height:900}])test(`icon-only owner actions retain names and RTL pagination at ${viewport.width}`,async({page})=>{
+ await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion:'reduce'});await setup(page);await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();
+ await (await ownerNav(page)).getByRole('button',{name:'التقييمات',exact:true}).click();
+ const copy=page.getByRole('button',{name:'نسخ الرابط',exact:true});await expect(copy).toHaveAttribute('title','نسخ الرابط');await expect(copy).toHaveText('');await expect(page.getByRole('link',{name:'معاينة',exact:true})).toHaveAttribute('title','معاينة');
+ await (await ownerNav(page)).getByRole('button',{name:'المستخدمون',exact:true}).click();
+ const prev=page.getByRole('button',{name:'السابق',exact:true});await expect(prev).toBeDisabled();await expect(prev).toHaveAttribute('title','السابق');await expect(prev).toHaveText('');
+ await expect(page.getByRole('button',{name:'بحث',exact:true})).toHaveAttribute('title','بحث');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});

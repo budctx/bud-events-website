@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {Copy,Check,Eye,ArrowRight,ArrowLeft} from 'lucide-react';
 import {ReviewIdentity} from './ReviewIdentity';
 type Row=Record<string,unknown>;
 export function ReviewManager({rows,onNext,onBack,offset,onRefresh}:{rows:Row[];onNext:()=>void;onBack:()=>void;offset:number;onRefresh:()=>void}){
@@ -32,8 +33,8 @@ export function ReviewManager({rows,onNext,onBack,offset,onRefresh}:{rows:Row[];
   <article className="owner-card"><div className="owner-block-heading"><h3>رابط استقبال الآراء</h3><span>{selected} / 5 معروضة</span></div>
    <p className="owner-subtle">يُرسل لأي شخص. تظهر آراء مستخدمي Discord للجميع مباشرة. يمكنك حذف التقييم نهائيًا أو اختيار خمسة آراء لإبرازها في الرئيسية.</p>
    <div className="owner-actions"><code dir="ltr">https://budteam.net/review</code>
-    <button type="button" className="owner-button primary" onClick={()=>{void navigator.clipboard.writeText('https://budteam.net/review').then(()=>setCopied(true)).catch(()=>setError('تعذر نسخ الرابط. يمكنك تحديده يدويًا.'));}}>{copied?'تم النسخ':'نسخ الرابط'}</button>
-    <a className="owner-button" href="/review" target="_blank" rel="noopener noreferrer">معاينة</a>
+    <button type="button" className="owner-icon-button" aria-label={copied?'تم النسخ':'نسخ الرابط'} title={copied?'تم النسخ':'نسخ الرابط'} onClick={()=>{void navigator.clipboard.writeText('https://budteam.net/review').then(()=>setCopied(true)).catch(()=>setError('تعذر نسخ الرابط. يمكنك تحديده يدويًا.'));}}>{copied?<Check aria-hidden="true"/>:<Copy aria-hidden="true"/>}</button>
+    <a className="owner-icon-button" aria-label="معاينة" title="معاينة" href="/review" target="_blank" rel="noopener noreferrer"><Eye aria-hidden="true"/></a>
    </div>
   </article>
   {error&&<p role="alert" className="owner-subtle">{error}</p>}
@@ -53,6 +54,6 @@ export function ReviewManager({rows,onNext,onBack,offset,onRefresh}:{rows:Row[];
     </div>
    </article>;
   })}
-  <div className="owner-actions"><button className="owner-button" disabled={offset===0||busy!==null} onClick={onBack}>السابق</button><button className="owner-button" disabled={rows.length<50||busy!==null} onClick={onNext}>التالي</button></div>
+  <div className="owner-actions"><button className="owner-icon-button" aria-label="السابق" title="السابق" disabled={offset===0||busy!==null} onClick={onBack}><ArrowRight aria-hidden="true"/></button><button className="owner-icon-button" aria-label="التالي" title="التالي" disabled={rows.length<50||busy!==null} onClick={onNext}><ArrowLeft aria-hidden="true"/></button></div>
  </section>;
 }

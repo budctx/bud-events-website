@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {Eye,EyeOff,Images,Plus,Save,Trash2,Upload,ZoomIn} from 'lucide-react';
+import {X,Eye,EyeOff,Images,Plus,Save,Trash2,Upload,ZoomIn} from 'lucide-react';
 import {BudDialog,BudNotice} from './BudUI';
 import {normalizePartnerUrl,partnerUrlError} from './partner-validation';
 import './design-manager.css';
@@ -49,7 +49,7 @@ export function DesignManager({designs,onConfirm}:{designs:OwnerDesign[];onConfi
   <p className="owner-subtle">ارفع التصميم مباشرة من جهازك أو الصق رابط صورته، ثم أضف عنوانًا يساعد الزائر على فهم العمل. الصور تبقى مخفية حتى تفعّل نشرها وتحفظ.</p>
   <div className="owner-designs-layout">
    <div className="owner-card owner-design-form-card">
-    <div className="owner-block-heading"><h3>{draft.id?'تعديل تصميم':'إضافة تصميم'}</h3><button type="button" className="owner-icon-button" aria-label="إضافة تصميم جديد" onClick={addNew}><Plus aria-hidden="true"/></button></div>
+    <div className="owner-block-heading"><h3>{draft.id?'تعديل تصميم':'إضافة تصميم'}</h3><button type="button" className="owner-icon-button" aria-label="إضافة تصميم جديد" title="إضافة تصميم جديد" onClick={addNew}><Plus aria-hidden="true"/></button></div>
     <form className="owner-design-form" noValidate onSubmit={event=>{event.preventDefault();setSubmitted(true);if(!ready){const key=(Object.keys(errors) as Array<keyof typeof errors>).find(key=>errors[key]);document.getElementById('owner-design-'+key)?.focus();return;}onConfirm({kind:'designSave',payload:{...draft,title:draft.title.trim(),description:draft.description.trim()},title:draft.id?'حفظ تعديلات التصميم':'إضافة تصميم إلى المعرض'});}}>
      <label>عنوان التصميم <span className="owner-design-field-help">لا يظهر فوق بطاقة الصورة</span><input id="owner-design-title" value={draft.title} onChange={e=>change('title',e.target.value)} maxLength={100} required placeholder="مثال: هوية فعالية ميني قيمز" aria-invalid={show('title')}/>{fieldError('title')}</label>
      <div className="owner-design-dropzone" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();void upload(e.dataTransfer.files[0]);}}>
@@ -62,7 +62,7 @@ export function DesignManager({designs,onConfirm}:{designs:OwnerDesign[];onConfi
      <label>أو رابط الصورة المباشر<input id="owner-design-imageUrl" type="url" dir="ltr" value={draft.imageUrl} onChange={e=>{change('imageUrl',normalizePartnerUrl(e.target.value));setImageError(false);}} placeholder="https://example.com/design.webp" aria-invalid={show('imageUrl')}/>{fieldError('imageUrl')}</label>
      {draft.imageUrl&&!partnerUrlError(draft.imageUrl,true)&&<div className="owner-design-image-preview">
       {!imageError?<img src={draft.imageUrl} alt={'معاينة '+(draft.title||'التصميم')} referrerPolicy="no-referrer" onError={()=>setImageError(true)}/>:<span>لم نتمكن من عرض الصورة.</span>}
-      <button type="button" className="owner-button" onClick={()=>setPreview(true)} disabled={imageError}><ZoomIn aria-hidden="true"/> معاينة كاملة</button>
+      <button type="button" className="owner-icon-button" aria-label="معاينة كاملة" title="معاينة كاملة" onClick={()=>setPreview(true)} disabled={imageError}><ZoomIn aria-hidden="true"/></button>
      </div>}
      <label>وصف اختياري <span className="owner-design-field-help">يظهر داخل المعاينة الكاملة فقط</span><textarea id="owner-design-description" value={draft.description} maxLength={280} rows={3} onChange={e=>change('description',e.target.value)} placeholder="ما الذي يميز هذا العمل؟"/><small>{draft.description.length}/280</small>{fieldError('description')}</label>
      <label>ترتيب الظهور<input id="owner-design-sortOrder" type="number" min={0} max={999} value={Number.isNaN(draft.sortOrder)?'':draft.sortOrder} onChange={e=>change('sortOrder',e.target.value===''?NaN:Number(e.target.value))} aria-invalid={show('sortOrder')}/>{fieldError('sortOrder')}</label>
@@ -79,6 +79,6 @@ export function DesignManager({designs,onConfirm}:{designs:OwnerDesign[];onConfi
     </button>)}</div>
    </div>
   </div>
-  <BudDialog open={preview} onClose={()=>setPreview(false)} titleId="owner-design-preview-title" className="owner-design-preview-dialog"><h2 id="owner-design-preview-title">{draft.title||'معاينة التصميم'}</h2>{draft.imageUrl&&<img src={draft.imageUrl} alt={draft.title||'معاينة الصورة'} referrerPolicy="no-referrer"/>}<button className="owner-button" type="button" onClick={()=>setPreview(false)}>إغلاق</button></BudDialog>
+  <BudDialog open={preview} onClose={()=>setPreview(false)} titleId="owner-design-preview-title" className="owner-design-preview-dialog"><h2 id="owner-design-preview-title">{draft.title||'معاينة التصميم'}</h2>{draft.imageUrl&&<img src={draft.imageUrl} alt={draft.title||'معاينة الصورة'} referrerPolicy="no-referrer"/>}<button className="owner-icon-button" aria-label="إغلاق" title="إغلاق" type="button" onClick={()=>setPreview(false)}><X aria-hidden="true"/></button></BudDialog>
  </section>;
 }
