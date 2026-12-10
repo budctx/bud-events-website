@@ -8,7 +8,7 @@ Authority: latest explicit owner decision for the affected scope → Active Spec
 
 | ID | Approved rule and execution boundary |
 | --- | --- |
-| D01 | Events are the core product, designs the second creative service, bots a partner-product showcase only; BU’D does not develop bots. |
+| D01 | Events are the core product, designs the second creative service, bots belong to BU’D and are developed by a developer within BU’D (latest owner clarification, 2026-12-10). |
 | D02 | Discord-first; use elsewhere may remain possible without major extra investment or a new target market. |
 | D03 | Experience, design and interaction quality lead; quantity and price competition do not override quality. |
 | D04 | Independent creative project; enjoyment and quality first, revenue secondary. |
@@ -32,7 +32,7 @@ Authority: latest explicit owner decision for the affected scope → Active Spec
 | D22 | Research before building: ready-made licensed, compatible, safe solutions in a central component system; custom work when needed. Code-first, no mandatory Figma return. |
 | D23 | Concise, useful owner panel: automate routine work and surface intervention needs while retaining essential administration, audit and security. Health must reflect evidence, never default success. |
 | D24 | Personal direct Discord support, without an internal ticket system or support assistant. |
-| D25 | Display/refer partner products only; no commission, sale or payment handling for partners. Partner owns operation/support. Never invent partner data. |
+| D25 | Bots are BU’D products, developed by a developer within BU’D; do not label them partner bots or infer external referral/payment/support arrangements. No bot sale, pricing or new commerce implementation is authorized by this ownership clarification. |
 | D26 | Organic reach through quality and recommendations; no fixed campaign or marketing budget. |
 | D27 | Observe quality, ratings, usage, sales, revenue and costs without mandatory numerical targets. Distinguish actual costs/revenue and confirmed deliveries from incomplete orders. |
 | D28 | Flexible discounts, codes and grants; no permanent or seasonal promotion obligation. |
@@ -41,10 +41,10 @@ Authority: latest explicit owner decision for the affected scope → Active Spec
 
 ## Authorized execution and acceptance
 
-The owner's 2026-12-10 handoff authorizes **P0-A** reference/instruction alignment, **P1-B** partner-bot showcase alignment, **P1-C** truthful health, and audits **T1** UX/responsiveness, **T2** commerce/runtime/security, **T3** cost/hosting/operations, on an isolated branch. It does not authorize changes outside these packages, production publication, main merge, live purchases/key consumption, purchased-credit expiry changes, payment settings, partner invention or historical deletion.
+The owner's 2026-12-10 handoff authorizes **P0-A** reference/instruction alignment, **P1-B** BU’D bot catalogue alignment, **P1-C** truthful health, and audits **T1** UX/responsiveness, **T2** commerce/runtime/security, **T3** cost/hosting/operations, on an isolated branch. It does not authorize changes outside these packages, production publication, main merge, live purchases/key consumption, purchased-credit expiry changes, payment settings, partner invention or historical deletion.
 
 - P0-A: active entry instructions agree with D01–D30; earlier evidence retained and clearly marked; no runtime change from documentation work.
-- P1-B: preserve `/bots` and identity, remove BU’D-developed-bot promises, use only real authorized partner data or «لا توجد بوتات معروضة حاليًا». No bot purchase, fabricated launch promise, new store/CMS or commissions. Safe external links only if genuine partner content exists.
+- P1-B (owner-corrected): preserve `/bots` and BU’D bot ownership; remove partner/referral wording. Use only approved actual listings or «لا توجد بوتات معروضة حاليًا». No invented products/launch dates or new store/CMS/payment flow.
 - P1-C: trace health source; show observed valid status or unknown/unverifiable, never hardcoded success. No new paid monitoring or change to administrative actions/confirmations.
 - T1: public production read/navigation and isolated private fixtures; 1440×900, 1366×768, 390×844, 375×667, 360×800, plus short height as needed; Home/Events/Designs/Bots/Policies/account/owner, RTL, viewport safety, focus/Escape/reduced motion and console.
 - T2: isolated fixtures only for idempotent/concurrent debit, four-hour boundaries/resume, storage failure/deletion, local-only progress, payment/delivery failures, redeem calendar-month expiry, promo/price and owner/OAuth permissions. No actual transaction or live key use.

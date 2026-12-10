@@ -4,7 +4,7 @@
 
 **Active decisions and acceptance:** [Notion — Active Specification v2.0](https://app.notion.com/p/432b475e25f1814d8379eb3ec08d45b5), approved D01–D30 on 2026-12-10.
 
-Events are BU’D's core product; designs are its second creative service. Bots are a showcase of partner products, with external referral only and no BU’D bot development, partner checkout or commission. Where no real authorized products exist, show an honest empty state.
+Events are BU’D's core product; designs are its second creative service. The owner clarified on 2026-12-10 that bots belong to BU’D and are developed by a developer within BU’D. They are not external partner products/referrals. Where no approved actual bot listings exist, show an honest empty state without invented products or launch promises.
 
 ## Current product basis
 

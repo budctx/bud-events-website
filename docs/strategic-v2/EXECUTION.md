@@ -1,5 +1,7 @@
 # Strategic Realignment v2.0 — execution record
 
+> **SUPERSEDED BOT OWNERSHIP — owner correction, 2026-12-10:** bots belong to BU’D and are developed by a developer within BU’D. Earlier partner/referral wording and its screenshots below record the previous candidate, not current requirements. See [the correction record](bot-ownership-correction/README.md). Other verified results retain their original SHA and scope.
+
 Date: 2026-12-10, Asia/Riyadh. State: implementation and validation in progress; **not release approval**.
 
 ## Basis and scope

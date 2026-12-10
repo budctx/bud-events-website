@@ -1,5 +1,7 @@
 # بُعد — تسليم المواءمة الاستراتيجية v2.0
 
+> **SUPERSEDED BOT OWNERSHIP — owner correction, 2026-12-10:** bots belong to BU’D and are developed by a developer within BU’D. Earlier partner/referral wording and its screenshots below record the previous candidate, not current requirements. See [the correction record](bot-ownership-correction/README.md). Other verified results retain their original SHA and scope.
+
 10 ديسمبر 2026 · الفرع `work/strategic-realignment-v2` · الأساس `805d0c6ff08e3c32292e7be9d5137c55540924cd`.
 
 **التعديلات المعتمدة جاهزة للمراجعة؛ لا اعتماد نهائي للإنتاج.** تقرير التشغيل يحتفظ بالفجوات التي تعذر إثباتها. رابط PR وSHA المرشح ونتائج CI النهائية تُسجّل في دفعة التسليم المجمعة في [المواصفة الفعالة](https://app.notion.com/p/432b475e25f1814d8379eb3ec08d45b5).

@@ -1,5 +1,7 @@
 # A08 independent review — Strategic Realignment v2.0
 
+> **SUPERSEDED BOT OWNERSHIP — owner correction, 2026-12-10:** bots belong to BU’D and are developed by a developer within BU’D. Earlier partner/referral wording and its screenshots below record the previous candidate, not current requirements. See [the correction record](bot-ownership-correction/README.md). Other verified results retain their original SHA and scope.
+
 Reviewer: `/root/independent_qa`, a separate agent that did not implement the runtime or governance changes. This is independent agent review, not external human review, organizational certification, or proof of machine-enforced Expert OS operation.
 
 Review basis: owner-authorized P0-A/P1-B/P1-C and T1–T3; [Active Specification v2.0](https://app.notion.com/p/432b475e25f1814d8379eb3ec08d45b5), D01–D30; baseline `805d0c6ff08e3c32292e7be9d5137c55540924cd`. Date: 2026-12-10.

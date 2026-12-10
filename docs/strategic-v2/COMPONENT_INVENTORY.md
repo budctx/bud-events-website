@@ -1,5 +1,7 @@
 # Scoped component and licence inventory
 
+> **SUPERSEDED BOT OWNERSHIP — owner correction, 2026-12-10:** bots belong to BU’D and are developed by a developer within BU’D. Earlier partner/referral wording and its screenshots below record the previous candidate, not current requirements. See [the correction record](bot-ownership-correction/README.md). Other verified results retain their original SHA and scope.
+
 D22/T1 read-only inventory, 2026-12-10. Scope is components touched or directly relevant to this change, not a whole-repository duplication audit.
 
 | Surface | Existing source reused | Disposition |

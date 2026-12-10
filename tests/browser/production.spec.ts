@@ -434,15 +434,17 @@ test('Arabic signed-in header anchors Nav User and its dropdown inside the right
   }
 });
 
-test('partner bot catalogue is honest, keyboard accessible and never sells invented listings',async({page})=>{
+test('BU’D bot catalogue is honest, keyboard accessible and never sells invented listings',async({page})=>{
  await page.goto('/?screen=bots');
- const catalogue=page.getByRole('region',{name:'معرض بوتات الشركاء'});
+ const catalogue=page.getByRole('region',{name:'معرض بوتات بُعد'});
  await expect(catalogue.getByRole('heading',{name:'لا توجد بوتات معروضة حاليًا'})).toBeVisible();
- await expect(catalogue).toContainText('الدعم والتشغيل لدى الشريك');
+ await expect(catalogue).toContainText('يطوّرها مطوّر ضمن بُعد');
+ await expect(catalogue).not.toContainText('الشركاء');
+ await expect(catalogue).not.toContainText('لا تطوّر بُعد');
  await expect(catalogue.getByRole('button')).toHaveCount(0);
  await expect(catalogue.getByRole('link')).toHaveCount(0);
  await expect(page.locator('.bud-bot-card')).toHaveCount(0);
- await expect(page.getByRole('button',{name:'بوتات الشركاء',exact:true})).toHaveAttribute('aria-current','page');
+ await expect(page.getByRole('button',{name:'بوتات',exact:true})).toHaveAttribute('aria-current','page');
  await page.getByTestId('nav-events').focus();await page.keyboard.press('Enter');
  await expect(page.getByTestId('event-catalog')).toBeVisible();
 });
@@ -473,7 +475,7 @@ test.describe('touch button presentation',()=>{
  });
 });
 
-for(const width of [390,1440])test(`events catalogue contains the released Mini Games product, one upcoming event and an honest partner bot empty state at ${width}`,async({page})=>{
+for(const width of [390,1440])test(`events catalogue contains the released Mini Games product, one upcoming event and an honest BU’D bot empty state at ${width}`,async({page})=>{
  await page.setViewportSize({width,height:850});await page.goto('/?screen=events');
  await expect(page.locator('.platform-event-catalog .platform-product-card')).toHaveCount(3);
  const mini=page.getByTestId('product-card-mini');
@@ -490,9 +492,9 @@ for(const width of [390,1440])test(`events catalogue contains the released Mini 
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 
-for(const width of [390,1440])test(`selected catalogues: partner bot empty state and visible event cards at ${width}`,async({page})=>{
+for(const width of [390,1440])test(`selected catalogues: BU’D bot empty state and visible event cards at ${width}`,async({page})=>{
   await page.setViewportSize({width,height:900});await page.goto('/?screen=bots');
-  await expect(page.getByRole('region',{name:'معرض بوتات الشركاء'})).toBeVisible();
+  await expect(page.getByRole('region',{name:'معرض بوتات بُعد'})).toBeVisible();
   await navigate(page,'events');
   await expect(page.getByTestId('event-catalog')).toBeVisible();
   const cards=page.locator('.bud-product-grid > article');

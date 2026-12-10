@@ -1,5 +1,7 @@
 # T1 — isolated UX and responsive audit
 
+> **SUPERSEDED BOT OWNERSHIP — owner correction, 2026-12-10:** bots belong to BU’D and are developed by a developer within BU’D. Earlier partner/referral wording and its screenshots below record the previous candidate, not current requirements. See [the correction record](bot-ownership-correction/README.md). Other verified results retain their original SHA and scope.
+
 Date: 2026-12-10 (Asia/Riyadh). Executor: actual delegated `ux_audit` agent (A06 test execution); this is not the independent final A08 review. Baseline: `805d0c6ff08e3c32292e7be9d5137c55540924cd`. Candidate source: `work/strategic-realignment-v2`, with exact final SHA and CI acceptance to be supplied by the integrated execution report.
 
 ## Environment and safety

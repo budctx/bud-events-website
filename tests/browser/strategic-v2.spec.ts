@@ -4,7 +4,7 @@ import {mkdirSync} from 'node:fs';
 const id='11111111-1111-4111-8111-111111111111';
 const ok=(data:unknown)=>({status:200,json:{code:'OK',data}});
 const sizes=[{width:1440,height:900},{width:1366,height:768},{width:390,height:844},{width:375,height:667},{width:360,height:800},{width:1366,height:600}];
-const evidence='docs/strategic-v2/evidence';
+const evidence='docs/strategic-v2/bot-ownership-correction/evidence';
 async function fixtures(page:Page,owner=false){
  await page.route('**/api/**',route=>{
   const url=new URL(route.request().url());

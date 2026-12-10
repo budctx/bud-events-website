@@ -1,10 +1,12 @@
 # D01–D30 — candidate audit matrix
 
+> **SUPERSEDED BOT OWNERSHIP — owner correction, 2026-12-10:** bots belong to BU’D and are developed by a developer within BU’D. Earlier partner/referral wording and its screenshots below record the previous candidate, not current requirements. See [the correction record](bot-ownership-correction/README.md). Other verified results retain their original SHA and scope.
+
 Basis: [Active Specification v2.0](https://app.notion.com/p/432b475e25f1814d8379eb3ec08d45b5), 2026-12-10. PASS is scoped to the named change/test; SOURCE is a code/document inspection, not live acceptance. T1/T2/T3 details and limitations remain binding. Final candidate and CI are identified in the consolidated Notion delivery record; production remains at baseline until owner approval.
 
 | Decision | Candidate disposition | Evidence / remaining limit |
 | --- | --- | --- |
-| D01 | PASS source and scoped UI | Partner-only bot empty catalogue; event-first homepage preserved. T1 before/after evidence. |
+| D01 | PASS source and scoped UI | Owner-corrected BU’D bot catalogue; developer within BU’D. No invented listings; event-first homepage preserved. |
 | D02 | Preserved / SOURCE | Discord-first host workflow; no new market/integration work. |
 | D03 | Tested within scope | T1 geometry, keyboard, reduced motion, console and screenshots; no competitive superiority claim. |
 | D04 | Preserved strategy | No revenue target, ad campaign or speculative feature added. |
@@ -28,7 +30,7 @@ Basis: [Active Specification v2.0](https://app.notion.com/p/432b475e25f1814d8379
 | D22 | Preserved + source inventory | Existing BudUI/tokens/licence notices used, no package added. No universal component-deduplication claim. |
 | D23 | PASS scoped health change | Overview accepts explicit evidence or unknown; health detail explains snapshot scope; refresh error removes stale success. No administrative-command changes. |
 | D24 | SOURCE / navigation | Existing direct Discord support retained; no internal ticket/AI support system added. |
-| D25 | PASS scoped UI | No invented partner names/links, no bot purchase/commission/CMS; responsibilities explicit. Homepage brand-partner data remains separate. |
+| D25 | PASS scoped UI | Owner correction replaces external partner/referral model: bots belong to BU’D; no new bot pricing/checkout inferred. Homepage brand-partner data remains separate. |
 | D26 | Preserved strategy | No new advertising spend or mandatory campaigns. |
 | D27 | Partial / gaps disclosed | Orders, fulfilment, wallet entitlement, ratings, revenue and costs distinguished in T2/T3; no fabricated net profit/targets. |
 | D28 | Fixture | Promo scope/arithmetic/idempotency tests; no live promotion/grant altered. |
