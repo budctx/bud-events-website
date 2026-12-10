@@ -1,31 +1,27 @@
-# BU'D — superseded decisions
+# BU'D — superseded decision register
 
-Version1.0 ·2026-10-22. Owner: project owner. Historical source records are preserved; do not silently rewrite archives.
+Effective 2026-12-10. Replacement authority: [Active Specification v2.0, D01–D30](https://app.notion.com/p/432b475e25f1814d8379eb3ec08d45b5), plus the owner's approved P0-A/P1-B/P1-C and T1–T3 execution handoff. Supersession applies to conflicting instructions, not deletion of evidence or weakening of non-conflicting detailed requirements.
 
-| ID | Historical clause | Replacement | Current evidence/date | Status/confidence |
-|---|---|---|---|---|
-| SUP-001 | Registry R-002,R-011/012,R-042–045,R-051 participant clauses; PRD AC-13/16,N03/N04/N11; bot attendance and OAuth participants | No participant registration/tracking or bot; manual winners only | Handoff v1.0 and Buyer Journey20Oct; owner22Oct request | Superseded/high |
-| SUP-002 | Registry R-008/025/035, AC-01/N02 fixed5/7/10 only; DB timer constraint | Custom seconds optional timer; preview original bounds3–30/default5 | Handoff22Oct + original live DOM22Oct | Fixed-only superseded/high; final bounds pending |
-| SUP-003 | Registry R-031/AC-08 verified participant Discord identity in results | Host-entered display names, no verified identity claim or IDs in export | Handoff22Oct, Buyer Journey20Oct | Superseded/high |
-| SUP-004 | Registry R-003/047 wallet/topups/economy | Product play-count Slots only, server-verified purchase and atomic start | Handoff22Oct, Buyer Journey20Oct, retirement report | Superseded/high |
-| SUP-005 | Earlier game-led homepage and draftPR2 as approved target | Multi-product Home from original Figma; three galleries | Current owner request,Handoff22Oct | Superseded/high |
-| SUP-006 | Old synthetic React game as visual truth; landscape7:5 proposals | Original live game visual interaction source with newer explicit owner changes | Handoff22Oct; O observation22Oct | Superseded/high |
-| SUP-007 | Original name input required before Correct | Correct→winner-name modal | Handoff22Oct | Superseded/high |
-| SUP-008 | Two-game MVP; dark production mode | Q&C first only; Light only | Handoff22Oct | Superseded/high |
-| SUP-009 | Package First Build Brief participant components and Joiner/host/observer surfaces | No participant-facing surface | Current mandate/Handoff22Oct | Superseded/high |
-| SUP-010 | Existing code/DB implies feature approval | Code and DB are historical evidence only | Gate00 hierarchy22Oct | Rejected inference/high |
+| ID | Earlier instruction/claim | Current replacement | Scope/status |
+| --- | --- | --- | --- |
+| V2-SUP-01 | Stage 00 and S00–S14 are the mandatory active execution framework; old state snapshots treated as current | D29 hybrid methodology for new work; retain Queue and CI/deployment evidence | SUPERSEDED governance only. Historical records and their existing statuses preserved, without automatic closure or gate passage. |
+| V2-SUP-02 | High-autonomy execution, tested publication or old blanket release permission | D30 prior explicit approval per execution scope; final owner approval before main merge/production publication | SUPERSEDED authority. The approved current packages cover routine work within their scope, not unrelated changes. |
+| V2-SUP-03 | AR/EN, RTL/LTR production experience | D18 Arabic-only/RTL/Light-only | SUPERSEDED product UI. Existing old-link compatibility and security/regression tests remain. |
+| V2-SUP-04 | BU’D develops eight forthcoming bots | D01/D25 real partner-product showcase/referral only, no commissions or partner checkout | SUPERSEDED product positioning. Honest empty state until real authorized data is available. |
+| V2-SUP-05 | Q&C demo is the whole enabled offer; OAuth/commerce categorically absent or disabled | Existing production integration source includes auth/checkout/owner/redeem and Q&C/Mini Games | SUPERSEDED as a current status claim; actual live configuration and financial delivery require current evidence. No new financial authorization. |
+| V2-SUP-06 | Figma-first or return to Figma required for each change | D22 research-before-build, central licensed components and Code-first | SUPERSEDED workflow. Current approved identity and quality obligations remain. |
+| V2-SUP-07 | Persistent server gameplay/history or automatic cloud restoration | D19 local host-browser game progress only; authorization/keys/credit remain server-side | SUPERSEDED game-state requirement; do not delete historical data or alter financial records. |
+| V2-SUP-08 | Fixed historical SAR2/SAR3 price statements and old provider flags govern current execution | D10 default 20 SAR and actual approved product configuration; no price/payment-setting changes in this batch | SUPERSEDED as current instruction; original transactions and evidence retain their historical values. |
+| V2-SUP-09 | Old main-protection/automation state is current fact | T3 reads current configuration/evidence; unavailable facts remain unknown | Historical observations retained. No rules/secret/schedule change or activation authorized by this batch. |
 
-## Historical policies under review, not silently revived
+## Boundaries that are not superseded
 
-Registry R-004/006/019/032:7-day prestart,240-minute clock,10-second grace,60-minute restart,7-day results retention. Latest Buyer Journey flags carryover review. Do not apply these to new commerce without resolution. The old implementation is retained in git history and existing files for regression reference; new platform/game routes must not expose its participant mode.
+D12's three calendar month key lifetime does **not** authorize expiring purchased credits: current policy distinguishes code redemption expiry from the purchased balance. Preserve the existing policy and implementation until explicit scoped owner clarification. No retroactive financial changes. Default pricing and future exclusive commissions do not authorize a new entitlement/pricing/store architecture. D07 does not waive D15 identity; D17 does not waive accessibility; D19 does not waive server-side entitlements, audit or financial records.
 
-## Evidence registry
+Keep no-fabricated-partner/testimonial rules, idempotency, owner identity/authorization, RLS, audit, secrets, transaction safety, regression coverage and actual evidence. No purchases, live key consumption, payment changes or historical deletion in the authorized batch. Earlier financial incidents remain separate, with no assumed settlement or compensating grant.
 
-- Current handoff: https://app.notion.com/p/401b475e25f18196b002dc29e039666f
-- Current gate: https://app.notion.com/p/401b475e25f181909556f65d42e19590
-- Historical Registry: https://drive.google.com/file/d/1GESYhkr9sB_VsD_RnyfJ6SrtCw7w7pEq/view
-- Historical PRD: https://drive.google.com/file/d/1DMnh0FdqQlrnuSLSu93_yAcS_4vWCwQ0/view
-- Buyer Journey: https://docs.google.com/document/d/1aeyp5rHDzVzG_IZi7fbHrOVBT133aiwxHSouyBxUVTY/edit
-- Retirement report: https://docs.google.com/document/d/1RWZe3EolZl6fCmxmc3Zx4cQYcP0dc8Hp1wAKY1hy884/edit
+## Preserved source record
 
-Mutable source URLs and extracted clauses are traceability, not immutable content proofs. Do not invent original owner-message IDs absent from sources.
+The complete earlier SUP-001–SUP-010 register, historical policy notes and source links are retained unchanged after an archive notice in [BUD_SUPERSEDED_DECISIONS.pre-v2.md](archive/strategic-realignment-20261210/BUD_SUPERSEDED_DECISIONS.pre-v2.md). In particular its «Q&C first only» and Figma-era wording do not override the current matrix. All seven earlier entry documents and original hashes are in [the archive manifest](archive/strategic-realignment-20261210/README.md).
+
+Mutable URLs and older observations provide traceability, not immutable acceptance proof. Record source/date/SHA and distinguish VERIFIED evidence from inference, assumptions and unknowns.

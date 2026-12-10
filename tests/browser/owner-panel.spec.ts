@@ -235,3 +235,27 @@ for(const viewport of [{width:390,height:844},{width:1440,height:900}])test(`ico
  await expect(page.getByRole('button',{name:'بحث',exact:true})).toHaveAttribute('title','بحث');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+
+for(const database of [undefined,'ok','failed','unknown','unexpected'])test(`overview database status comes from evidence: ${database}`,async({page})=>{
+ await setup(page);
+ await page.route('**/api/owner',r=>{
+  const body=r.request().postDataJSON();
+  if(body.action==='profile')return r.fulfill(ok({owner:true}));
+  return r.fulfill(ok({users:3,slots:2,events:0,pendingOrders:0,alerts:[],health:{database,due:0,queue:{processing:0}}}));
+ });
+ await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();
+ const status=page.locator('.owner-operation-strip > div').first();
+ await expect(status).toContainText(database==='ok'?'سليم':database==='failed'?'فشل':'غير معروف');
+ if(database!=='ok')await expect(status.locator('.owner-badge.good')).toHaveCount(0);
+});
+
+test('failed health refresh removes previous healthy badges instead of retaining a success',async({page})=>{
+ await setup(page);
+ await page.getByRole('button',{name:'لوحة المالك',exact:true}).click();
+ await (await ownerNav(page)).getByRole('button',{name:'صحة النظام',exact:true}).click();
+ await expect(page.locator('.owner-service').first()).toContainText('سليم');
+ await page.route('**/api/owner',r=>r.fulfill({status:503,json:{code:'OWNER_BACKEND_UNAVAILABLE'}}));
+ await page.getByRole('button',{name:'تحديث',exact:true}).click();
+ await expect(page.locator('.owner-service')).toHaveCount(0);
+ await expect(page.locator('.bud-toast[data-tone=danger]')).toBeVisible();
+});

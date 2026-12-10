@@ -1,42 +1,33 @@
 # BU'D — source of truth and execution basis
 
-Version1.0 ·2026-10-22. Project: BU'D — Platform Production. User confirms a new project; ChatGPT memory mode UNKNOWN, strict isolation not asserted. Earlier conversation memories are not specifications.
+Effective 2026-12-10. **Active strategy:** [Notion Active Specification v2.0](https://app.notion.com/p/432b475e25f1814d8379eb3ec08d45b5). [Repository decision summary](BUD_CURRENT_APPROVED_SPEC.md). This is a continuation of the existing platform, not a re-foundation.
 
-> Current override, 23 October 2026: this file retains historical infrastructure observations below. Use `BUD_STAGE_RECONCILIATION_20261023.md` for current ADR-001–005 and scope, and `BUD_PLATFORM_FOUNDATION.md` for the actual development DB/host increment. The owner explicitly adopts the current website as visual authority, Code-first without Figma, authorizes this implementation and Notion documentation, and has authorized tested publication. Historical Preview-only and Figma-first clauses below cannot override those later instructions. External live billing/OAuth activation is not claimed.
+## Authority and provenance
 
-## Operating specification
+1. Applicable platform/tool constraints.
+2. Latest explicit owner decision for the affected scope.
+3. Active Specification v2.0 and D01–D30.
+4. Earlier detailed requirements that do not conflict, including security, rights, audit, idempotency, RLS and regression obligations.
+5. Source, deployment and test evidence, each pinned to its actual environment/time/SHA.
+6. Historical archives for traceability, never authority for conflicting active work.
 
-Use original Expert Department OS complete AUTOBOOT v1.6.9:
-https://drive.google.com/file/d/1UL2VU4Hw8b0_H1yp9GDQeKLTOSOSs-yB/view
+Notion is the canonical acceptance/progress record. Code and current approved website are implementation/visual evidence, not implied permission for new behavior. Code-first; no mandatory Figma return. Historical Stage 00/S00–S14 and earlier gate records are retained with their existing status, without declaring them passed or closed. [Pre-v2 source text](archive/strategic-realignment-20261210/BUD_SOURCE_OF_TRUTH.pre-v2.md) is SUPERSEDED for active conflicting instructions.
 
-Release verification:1NZmiUmXdDnA9js-Mqt9n0hk_044HPE1x. It reports121/121 runtime tests and9/9 mutation probes, **not rerun here**. ChatGPT host certificate1oLeQjXuc1q3rc8Cx_prfFDU6U24RGyB4 explicitly NOT_CERTIFIED. This run follows native Manager/lifecycle/expert/evidence/gate modules through actual tools; it does not claim machine enforcement or invent departments. v1.7.0 is an unintegrated overlay; v1.7.1 candidate directory returned empty.
+Expert Department OS core v1.6.9 is the latest **CURRENT CONFIRMED** source in the [project source registry](https://app.notion.com/p/401b475e25f1816b9649db97ac4e0863), pointing to [the complete native source](https://drive.google.com/file/d/1UL2VU4Hw8b0_H1yp9GDQeKLTOSOSs-yB/view). A registry entry does not certify this host/runtime; verify source access and newer candidates before claiming a newer version or machine enforcement. Historical 121/121 test claims are not current reruns. Follow actual host capability limits, with truthful evidence and risk-appropriate reviews.
 
-## Project authority hierarchy
+## Verified project identity and execution boundary
 
-1. Applicable host/platform/tool constraints.
-2. Latest explicit owner decision for exact scope, with source/date.
-3. Current owner-approved website and supplied visual references; Code-first without Figma under ADR-005. Archived Figma/original game are historical evidence only.
-4. Reconciled PRD/Registry functional/security policy.
-5. Verified current Notion stage/gate/test/decision records.
-6. Existing code, branches and database as historical evidence.
-7. Old chats, memories and unapproved explorations for discovery only.
+- Repository: `budctx/bud-events-website`.
+- Canonical production: https://budteam.net.
+- Strategic handoff baseline: `805d0c6ff08e3c32292e7be9d5137c55540924cd`; recheck `main` when starting/resuming, and inspect relevant newer changes rather than repeating the strategic review.
+- Project center: https://app.notion.com/p/401b475e25f18133bdedc0fab9ee1287.
+- Execution Queue: https://app.notion.com/p/9b9a07f98d8a4e63961a6fb585d0a8ba.
+- Authorized batch: P0-A/P1-B/P1-C and T1–T3, on an isolated branch. Scope is in the active specification and owner's execution handoff. No final merge or publication approval has been granted by that batch authorization.
 
-Expert OS governance is read from the original file, not replaced by this project hierarchy. For conflicts: record old/current source and scope; use explicit newer owner direction; halt only unresolved affected feature; progress independent scoped work; reopen dependent validation after material change.
+The site contains production auth/commerce/owner integration components. Do not revive October claims that all billing/OAuth is absent or disabled as current facts; equally, source existence is not proof of current provider configuration or fulfillment. Inspect authorized read-only state and fixtures, label unknown live facts and protect secrets. No live purchase/key use, provider/admin configuration change, migration, purchased-credit expiry change or financial adjustment in this batch.
 
-## Verified targets
+## Responsibility and evidence
 
-- Repo budctx/bud-events-website. main4acd3035378d8ed884ea6f73ec3758709a4cedb3 is README-only.
-- New branch feat/bud-platform-production-20261022 based on feat/figma-foundations fbd5654dad1982012bd9086bd95b4068718bc3ac. This preserves useful code, not visual approval.
-- Preserve draftPR2 c56b3a637b38a55f8df133bd879034595ec63e89 and its branch.
-- Vercel bud-events-website prj_yYO1QeZoU8LSs6B56KcrVplxYa0u; existing SSO protection preserved; Preview only.
-- Supabase cepmvqqrjcvhyzszqand (BU'D Development):6 empty private tables, RLS on, anon/authenticated schema USAGE/CREATE denied; no functions/migrations observed. Legacy participant/timer schema must not be connected unchanged. Discord provider disabled; Vercel env inventory empty. No secrets printed.
-- Notion command center: https://app.notion.com/p/401b475e25f18133bdedc0fab9ee1287
-- Handoff and source dates: see BUD_CURRENT_APPROVED_SPEC.md.
+A01 directs scope and combines results; A02 checks decisions; A03 maintains references/archive; A04 checks software/security; A05 checks product/commerce; A06 checks UX/components; A07 checks governance/operations; A08 audits acceptance evidence. These are responsibility tracks, not automatic proof of eight independent agents. Record actual agent identities/review independence only when real.
 
-## Scoped readiness and quality
-
-Native OS S0–S9 govern each execution unit separately from project stagesS01–S14 and cross-stageGate00. Read-only source audit/isolated branch setup authorized; faithful frontend execution requires retrieved high-fidelity contexts and exact assets. Backend code may be developed without applying migrations or enabling live payments. Missing providers/config/policy keeps live integration blocked, never simulated as success.
-
-DoD: faithful responsive Home/Gallery; reusable honest Product Modal; original-style manual game; no legacy participant routes; server-only entitlement contracts; meaningful tests, keyboard/RTL/LTR/short-height/reduced-motion/screenshots, exact commit, independent review, Vercel Preview verification and Notion readback. No closure until all applicable criteria and owner gates pass.
-
-Detailed governance input recovered from BUD_NOTION_CODEX_GOVERNANCE_FULL_v1.0.zip, Library libfile_42eb81326f80819184ba78e2999d0ceb:140 gates,73 tests,14 stages,14 approvals,10 sources. These are requirements, not execution proof. No formulas alone may be described as preventing manual stage edits.
+Preserve history, distinguish observed from inferred, and identify PASS/FAIL/NOT RUN/BLOCKED. Collect before/after and exact candidate SHA, CI links, desktop/mobile results and limitations. No success from missing evidence, READY alone or mock results. Required checks and final owner approval remain in [AGENTS.md](../AGENTS.md); automation only reports evidence. Existing work entries are updated only from actual evidence, without duplicate records or historical gate mutations. Batch Notion documentation once the results are ready.
