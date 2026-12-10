@@ -1,3 +1,5 @@
+> **Historical draft / scoped supersession — 2026-12-10:** [Active Specification v2.0](BUD_CURRENT_APPROVED_SPEC.md) takes precedence. Earlier bilingual final-copy requirements are SUPERSEDED by D18 Arabic/RTL/Light-only. Earlier categorical unavailable-purchase statements describe their draft phase, not current live integration facts. This file does not replace the later published policies or authorize changing consumer rights, purchased-credit expiry, payment settings or legal claims. Unresolved legal details remain unresolved; preserve non-conflicting rights/security requirements. The original draft follows unchanged.
+
 # BU’D policy drafts
 
 23 October 2026 — INTERNAL DRAFTS ONLY. Unpublished, unapproved and not legal signoff.

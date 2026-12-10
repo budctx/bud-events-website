@@ -1,55 +1,47 @@
-# BU’D — Official Discord-first Digital Products Website
+# BU’D — Discord-first events and creative services
 
-**Canonical production:** https://budteam.net
-**Source of truth for decisions, approvals, and stage gates:** [BU’D Project Command Center in Notion](https://app.notion.com/p/401b475e25f18133bdedc0fab9ee1287)
+**Production:** https://budteam.net
 
-BU’D is a Saudi Discord-first digital products brand. The official website includes Home, Events, Bots and Designs galleries, with a reusable product-detail modal. **Question & Condition / سؤال وشرط** is the first event demo, not the entire brand or a live paid service.
+**Active decisions and acceptance:** [Notion — Active Specification v2.0](https://app.notion.com/p/432b475e25f1814d8379eb3ec08d45b5), approved D01–D30 on 2026-12-10.
 
-## Current approved experience
+Events are BU’D's core product; designs are its second creative service. The owner clarified on 2026-12-10 that bots belong to BU’D and are developed by a developer within BU’D. They are not external partner products/referrals. Where no approved actual bot listings exist, show an honest empty state without invented products or launch promises.
 
-- Light-only, Retro Modern/Arcade identity, Readex Pro, AR/EN with RTL/LTR, responsive layouts and reduced-motion support.
-- Public browsing. Product CTAs may show coming-soon or unavailable integration states.
-- Public Question & Condition sample inside Events: two fixed interactive cards and a five-second circular timer, with replay of the same pair. No host setup, winner management or prizes are exposed.
-- The protected host workspace is available at `?screen=host`, with honest unavailable/sign-in states. A full event requires a verified server session, published content/product and a transactional run entitlement. Direct public `?screen=game` remains the limited sample; local development retains its rehearsal route.
-- **No Discord bot, participant registration/tracking, verified participant identity, or production Dark Mode.**
-- Discord purchaser OAuth, Whop checkout, paid Slots and authoritative server-side gameplay are **not enabled**. Never simulate a successful charge or entitlement.
+## Current product basis
 
-## Work on the repository
+- Arabic-only, RTL, Light-only, Readex Pro and the approved Retro Modern/Arcade identity. Code-first with shared components; preserve legacy links.
+- Full public events are paid, with free miniature previews. Existing event products include **سؤال وشرط** and **ميني قيمز**. Events are Desktop-first; the rest of the site is responsive. Fit-viewport must preserve content, scrolling and accessibility.
+- Host-only, controlled by the signed-in Discord host. **No Discord bot, participant registration/tracking**, participant accounts or Multiplayer.
+- Discord OAuth is login-only. Whop is the commerce provider. Current source contains production auth, checkout, owner and redeem components; a configured integration or deployment does not prove a successful payment or delivery.
+- Server-side permissions, balance and one idempotent debit per new paid start; maximum session four hours, resuming without another debit within the remaining time. Game progress stays only in the host browser; no server restoration or private winner/prize upload.
+- Individual purchase keys; default 20 SAR, subject to approved product value. Redeem keys expire automatically three calendar months after issue. Existing purchased-credit terms and payment settings remain unchanged; D12 does not authorize expiring purchased credits.
+- Direct support through Discord, organic growth, and quality/usage/sales/revenue/cost observation without mandatory numerical targets.
+
+## Development and release
+
+Read [AGENTS.md](AGENTS.md) and the [repository specification](docs/BUD_CURRENT_APPROVED_SPEC.md) first. Every execution scope needs prior explicit owner approval. Approved small fixes use proportionate verification; new products/material changes pass research, design, implementation, testing and approval. Work on an isolated branch and reviewable PR. **Final owner approval is required before merging to `main` or production publication.** Previous autonomous or tested-publication permissions are SUPERSEDED.
 
 ```sh
 npm ci
 npm run typecheck:server
 npm run build
+node scripts/check-operational-guardrails.mjs
 npm test
 ```
 
-Run `npm run build` before `npm test`; browser tests exercise both the development workspace and built production preview. `npm test` runs the current unit suite and browser production tests. Browser runs require Playwright Chromium; locally, first run `npx playwright install chromium`. Do not use superseded browser suites as release criteria.
+Build before the browser suites. Browser tests require Playwright Chromium (`npx playwright install chromium`). Check both **Website checks / verify** and **owner-database-concurrency** on the exact candidate SHA; preserve CI and branch safeguards. Record interactive desktop/mobile checks, risk-appropriate regressions, before/after evidence and PASS/FAIL/NOT RUN/BLOCKED results. Mocks, CI or Vercel READY never establish live commerce acceptance. No real purchases or actual key consumption in this batch.
 
-Work in a feature branch, open a PR, and require green **Website checks / verify** before merging. Deployments are managed by the connected Vercel project. **Main branch protection still requires admin ruleset configuration and independent verification**; GitHub CI passing does not itself enforce merge protection. Do not bypass failed checks or treat deployment `READY` as formal Stage approval.
+## Project records
 
-## Architecture & project records
-
-| Item | Authoritative reference |
+| Record | Purpose |
 | --- | --- |
-| Current decisions | [Approved spec](docs/BUD_CURRENT_APPROVED_SPEC.md), [superseded decisions](docs/BUD_SUPERSEDED_DECISIONS.md) |
-| Front-end visual evidence | Current approved website and owner screenshots; Code-first, no Figma; [verification report](docs/BUD_VERIFICATION_REPORT.md) is historical evidence |
-| Server contracts & environment | [Platform foundation](docs/BUD_PLATFORM_FOUNDATION.md), [Auth setup](docs/auth-setup.md), `.env.example`, `supabase/migrations/` |
-| Stage acceptance and operations | [Detailed reconciliation](docs/BUD_STAGE_RECONCILIATION_20261023.md), [runbook](docs/BUD_OPERATIONS_RUNBOOK.md), [unpublished policies](docs/policy-drafts.md) |
-| CI → Notion historical evidence | [Governance automation](docs/BUD_GOVERNANCE_AUTOMATION.md) |
-| Historical branches and files | [Archive manifest](docs/BUD_REPOSITORY_ARCHIVE.md) |
-| Notion Stage 00 | [Decision reconciliation gate](https://app.notion.com/p/401b475e25f181909556f65d42e19590) |
+| [Current specification](docs/BUD_CURRENT_APPROVED_SPEC.md) | D01–D30 repository summary and unresolved boundaries |
+| [Source of truth](docs/BUD_SOURCE_OF_TRUTH.md) | Authority, provenance and evidence rules |
+| [Governance automation](docs/BUD_GOVERNANCE_AUTOMATION.md) | CI/evidence reporting and approval boundaries |
+| [Continuation handoff](docs/NEXT_CHAT_HANDOFF.md) | Current authorized batch and next-session checks |
+| [Superseded decisions](docs/BUD_SUPERSEDED_DECISIONS.md) | Replacements without loss of earlier evidence |
+| [Pre-v2 entry-document archive](docs/archive/strategic-realignment-20261210/README.md) | Complete preserved earlier text and original hashes |
+| [Third-party notices](THIRD_PARTY_NOTICES.md), [licenses](licenses/) | Existing component provenance |
 
-The historical `docs/implementation.md`, `docs/verification.md` and `docs/bot-impact-study.md` are archive evidence, **not current implementation instructions**. Retired participant-based code and tests were removed from active files but are recoverable from Git history. Historical drafts should never override current owner decisions or Notion approvals.
+The Execution Queue remains the work tracker. Stage 00/S00–S14 and their gates remain historical records with their prior states; this change does not close or rewrite them. Older platform, operations, launch and implementation documents supply only non-conflicting technical detail and dated evidence. Historic statements about disabled commerce, bilingual UI, autonomous releases or mandatory stage execution are not active instructions.
 
-## Security and delivery boundaries
-
-Commercial launch work is tracked in [the ordered launch plan](docs/COMMERCIAL_LAUNCH_PLAN.md), [sandbox commerce](docs/commerce-sandbox.md) and [data inventory](docs/data-inventory.md). `npm run launch:check -- --sha FULL_SHA` fails until all required attestations exist; engineering CI records blockers without approving launch. `npm run launch:smoke -- --mode maintenance` checks public/unauthenticated boundaries only. Sandbox adapters and Auth remain disabled until configured; production billing is unsupported.
-
-- Do not commit secrets; use CI/hosting secrets with the minimum access required. `.env*` and `supabase/.temp` are gitignored.
-- The Notion evidence publisher may write **historical run records only** when secrets are configured. It does **not** auto-PASS detailed tests or close stages.
-- A production front-end release was approved by the owner on 2026-10-22. **Stage 00 and all 14 official stage completion gates remain open** until separately verified and approved.
-- Preserved older branches, original assets and prior releases are references/rollback history, not alternate official BU’D websites.
-
-## Licenses
-
-See [third-party notices](THIRD_PARTY_NOTICES.md) and [license files](licenses/).
+Protect secrets, RLS, financial and audit records, infrastructure and rollback references. Do not change payment configuration, purchased-credit terms, subscriptions, provider resources or repository rules in the current batch. Batch verified Notion updates; do not claim an evidence integration is active without a successful run and readback.

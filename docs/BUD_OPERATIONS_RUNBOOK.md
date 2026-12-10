@@ -1,3 +1,5 @@
+> **Scoped supersession — 2026-12-10:** [Active Specification v2.0](BUD_CURRENT_APPROVED_SPEC.md), D18/D19/D29/D30, governs current work. Earlier AR/EN and RTL/LTR product-acceptance clauses below are SUPERSEDED by Arabic/RTL/Light-only (legacy compatibility remains); historical stage/release instructions cannot authorize current execution or publication. Preserve non-conflicting security, audit, idempotency, recovery and operational requirements. Current packages do not authorize production restore, provider/admin changes, financial changes or deletion. Final owner approval is required before main merge/production publication. The dated original content follows unchanged.
+
 # BU’D operations runbook
 
 Version 0.1 — 23 October 2026. DRAFT / NOT AN OPERATIONS CERTIFICATE.

@@ -1,3 +1,5 @@
+> **Historical reconciliation / SUPERSEDED as an active stage-execution mandate — 2026-12-10:** [Active Specification v2.0](BUD_CURRENT_APPROVED_SPEC.md), D18/D29/D30, governs new work. Preserve all dated states, evidence and non-conflicting technical/security details below. No Stage/gate is passed, closed or reopened by this notice. Earlier AR/EN/RTL-LTR acceptance and release-authority clauses do not override Arabic/RTL/Light-only or final owner approval before main merge/production publication. The complete original reconciliation follows unchanged.
+
 # BU’D stage reconciliation — 23 October 2026
 
 Status: DRAFT AUDIT / NO STAGE CLOSED. Prepared in an independent documentation lane; this document itself still requires a separate reviewer. No Notion records, remote services or code were changed by this lane.

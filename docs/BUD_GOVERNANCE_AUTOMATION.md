@@ -1,57 +1,31 @@
-# BU'D — Expert OS × Notion × GitHub automation
-Owner approved: 2026-10-22
+# BU'D — governance and evidence automation
 
-## Authority and boundaries
+Effective 2026-12-10 under [Active Specification v2.0](https://app.notion.com/p/432b475e25f1814d8379eb3ec08d45b5), D29/D30. Production: https://budteam.net. [Prior complete text](archive/strategic-realignment-20261210/BUD_GOVERNANCE_AUTOMATION.pre-v2.md) is historical, SUPERSEDED where it conflicts.
 
-Notion is the official source of the project stages, detailed test cases and owner approvals. Expert OS coordinates execution and evidence reviews; GitHub handles code, CI, merges and status checks. The current official website is https://bud-events-website.vercel.app.
+## Approval workflow
 
-Owner decision: https://app.notion.com/p/401b475e25f1811db036f561ace4a253
+1. Analyze and define the change scope; research/proposals may be read-only.
+2. Obtain explicit owner approval for that scope. A package approval covers ordinary implementation within that package, without repeated routine approvals.
+3. Implement on an isolated branch, test proportionately, and obtain actual independent review where available.
+4. Present the exact candidate, evidence, failures and remaining gaps. **Obtain final owner approval before merging to main or production publication.** A main merge triggers the connected production deployment; neither CI nor an older publication grant authorizes that action.
+5. Batch verified documentation in Notion. Preserve the Execution Queue; do not duplicate existing work or mark it complete without acceptance evidence.
 
-The 14 stages are not formally closed. Publishing the current Home and rehearsal is not full SaaS launch approval, payment authorization, or a substitute for Stage 00 acceptance.
+Small fixes use a light process. New products/material changes require research, design, implementation, testing and approval. Stage 00/S00–S14 and their records/statuses are historical references: do not delete, auto-close, reopen or claim passage through them as a consequence of this methodology update. Security, rights, review and regression obligations remain.
 
-## CI evidence automation — prepared, not active without credentials
+## Existing automation: evidence only
 
-Files:
-- .github/workflows/notion-evidence.yml
-- scripts/sync-notion-ci.mjs
-- tests/notion-evidence.test.ts
+| Source | Existing behavior and boundary |
+| --- | --- |
+| `.github/workflows/ci.yml` | Website checks: verify plus owner-database-concurrency. Inspect actual conclusions on the candidate SHA. No weakening, bypass or inference of live payment acceptance. |
+| `.github/workflows/notion-evidence.yml`, `scripts/sync-notion-ci.mjs` | Trusted completed push-to-main CI history, idempotent historical evidence. Configuration is required; missing credentials mean no write. No Stage, detailed test, gate or owner-approval mutations. |
+| `.github/workflows/notion-release-evidence.yml`, `scripts/sync-release-evidence.mjs` | Trusted-default-branch CI/Vercel evidence reconciliation on supported triggers; never run PR code with evidence secrets. It does not mutate Stage/Gate/Test/Approval records, payments or user records. |
 
-A completed trusted push-to-main "Website checks" run triggers a separate post-CI evidence workflow. It only creates an idempotent "Historical evidence" record in the existing Notion Stage Tests data source with:
-- Exact run URL, commit SHA, run/attempt identity, outcome and date
-- Honest PASS / FAILED / IN REVIEW derived from CI conclusion
-- NO Stage relation and no changes to detailed tests, owner approvals, gate results or official stage status
+Source configuration is not proof that evidence publishing runs successfully. Verify a real run and matching destination readback before claiming synchronization. This batch does not activate/rotate credentials, change schedules or provider settings. Never log secrets, copy them into expert context or put them in client code, screenshots or documentation.
 
-This evidence is about repository CI only. Mapping individual Notion acceptance cases is a separate reviewed step.
+## Required verification and release gate
 
-**To activate securely**, authorize a least-privilege Notion integration for the existing test data source and add two GitHub Actions secrets under repository Settings > Secrets and variables > Actions:
-- BUD_NOTION_TOKEN — Notion integration secret
-- BUD_NOTION_TESTS_DATA_SOURCE_ID — existing test data source UUID (not a new database)
+Run `npm ci`, `npm run typecheck:server`, `npm run build`, `node scripts/check-operational-guardrails.mjs`, and `npm test`. Inspect **Website checks / verify** and **owner-database-concurrency** on the exact candidate SHA. Add the approved interactive desktop/mobile audits and risk-appropriate regressions, and separate local/fixture/Preview/production evidence. Record PASS/FAIL/NOT RUN/BLOCKED honestly; CI success, frontend READY and fixtures are not financial fulfillment or complete production acceptance.
 
-Until both exist the workflow logs a notice, performs no writes and must not be called synced. Never put a token in source files, screenshots, public logs, website client env or chat. Test one real main CI event and read the exact evidence row back before marking this integration verified.
+Keep branch protection and CI safeguards. Previous `protected=false`, empty ruleset or 403 observations are historical, not current verified settings. T3 may inspect current configuration read-only; it does not authorize adding/changing rules, attempting a production merge as a test, or destructive cleanup. Any protection gap requires a separately approved administrative action.
 
-## Main branch protection — approved, not enforced by this tool connection
-
-The GitHub connector returned a 403 on reading branch protection and offers no ruleset mutation capability. A GitHub repository administrator must configure and independently verify protection:
-1. Open repository Settings > Rules > Rulesets > New branch ruleset.
-2. Target only refs/heads/main.
-3. Require a pull request and required check **verify** from "Website checks".
-4. Block force pushes and deletion; avoid broad bypass.
-5. Validate by attempting to merge a failing PR (it must be blocked).
-6. Treat the post-merge Notion evidence writer as reporting, never as a pre-merge required check.
-
-GitHub docs: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
-
-## Acceptance
-
-- [x] Owner approval recorded in Notion.
-- [x] Isolated workflow/script/tests source committed to a feature branch.
-- [ ] GitHub CI validates the new change on its exact SHA.
-- [ ] Automation PR reviewed and merged.
-- [ ] Actions secrets added privately and a real Notion evidence record confirmed.
-- [ ] Main ruleset enabled with evidence of a blocked failing merge.
-- [ ] Detailed case-to-test mapping separately reviewed before any auto-PASS.
-- [ ] Stage closures remain evidence/QA/owner-gated.
-
-## Progress snapshot at adoption
-
-Formal stage closure: 0/14. Detailed gate PASS: 0/140. Detailed Notion acceptance test PASS: 0/73. Historical test evidence: 3 PASS (not interchangeable with detailed cases). Baseline: S01 and S03 discovery closed, S02 conditional review, S04 specification closed, S06 design in progress. Development increments exist across S07–S11 without full stage signoff. UI is live on main, while real Discord OAuth, Whop payments and production-grade connected security/QA are blocked.
+Current authorized packages are P0-A/P1-B/P1-C and T1–T3 only. No real purchases, actual key consumption, purchased-credit expiry changes, payment configuration, live grants, production restore, new paid monitoring or historical deletion. Unknown billing/commercial eligibility remains a reported gap; no upgrade or migration is implied.

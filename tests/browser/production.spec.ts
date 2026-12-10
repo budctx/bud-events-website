@@ -92,7 +92,7 @@ for (const locale of ['ar','en']) for (const size of sizes) {
     await expect(page.getByTestId('product-dialog')).toHaveCount(0);
     await page.screenshot({path:info.outputPath(`events-${locale}-${size.width}.png`),fullPage:true,animations:'disabled'});
     await navigate(page,'bots');
-    await expect(page.getByTestId('platform-root')).toContainText('قريبًا');
+    await expect(page.getByRole('heading',{name:'لا توجد بوتات معروضة حاليًا'})).toBeVisible();
     expect(errors).toEqual([]);
   });
 }
@@ -434,19 +434,19 @@ test('Arabic signed-in header anchors Nav User and its dropdown inside the right
   }
 });
 
-test('bot category expands with keyboard access, Escape and focus restoration without selling unavailable bots',async({page})=>{
+test('BU’D bot catalogue is honest, keyboard accessible and never sells invented listings',async({page})=>{
  await page.goto('/?screen=bots');
- const trigger=page.getByRole('button',{name:'تفاصيل الرومات المؤقتة',exact:true});
- await trigger.press('Enter');
- const dialog=page.getByRole('dialog',{name:'الرومات المؤقتة',exact:true});
- await expect(dialog).toBeVisible();
- await expect(dialog).toContainText('لم يُطرح هذا البوت للشراء أو الإضافة بعد');
- await expect(dialog.getByRole('button',{name:/شراء|إضافة البوت/})).toHaveCount(0);
- await dialog.getByRole('button',{name:'إغلاق تفاصيل البوتات'}).press('Escape');
- await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
- await page.setViewportSize({width:320,height:700});await trigger.click();
- await expect(dialog).toBeVisible();
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ const catalogue=page.getByRole('region',{name:'معرض بوتات بُعد'});
+ await expect(catalogue.getByRole('heading',{name:'لا توجد بوتات معروضة حاليًا'})).toBeVisible();
+ await expect(catalogue).toContainText('يطوّرها مطوّر ضمن بُعد');
+ await expect(catalogue).not.toContainText('الشركاء');
+ await expect(catalogue).not.toContainText('لا تطوّر بُعد');
+ await expect(catalogue.getByRole('button')).toHaveCount(0);
+ await expect(catalogue.getByRole('link')).toHaveCount(0);
+ await expect(page.locator('.bud-bot-card')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'بوتات',exact:true})).toHaveAttribute('aria-current','page');
+ await page.getByTestId('nav-events').focus();await page.keyboard.press('Enter');
+ await expect(page.getByTestId('event-catalog')).toBeVisible();
 });
 
 test('login error toast survives section navigation and repeats on a new attempt',async({page})=>{
@@ -465,14 +465,7 @@ test.describe('touch button presentation',()=>{
  test.use({hasTouch:true,isMobile:true,viewport:{width:390,height:844}});
  test('touch and automatic modal focus show no button ring or tooltip; keyboard keeps a visible focus indicator',async({page})=>{
   await page.goto('/?screen=bots');
-  const details=page.getByRole('button',{name:'تفاصيل الرومات المؤقتة',exact:true});await details.tap();
-  const dialog=page.getByRole('dialog',{name:'الرومات المؤقتة',exact:true});await expect(dialog).toBeVisible();
-  const close=dialog.getByRole('button',{name:'إغلاق تفاصيل البوتات'});
-  await expect(close).toBeFocused();
-  expect(await close.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('none');
-  await expect(page.getByRole('tooltip')).toHaveCount(0);
-  await close.tap();await expect(dialog).not.toBeVisible();
-  expect(await details.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('none');
+  await expect(page.getByRole('heading',{name:'لا توجد بوتات معروضة حاليًا'})).toBeVisible();
   await navigate(page,'events','tap');
   expect(await page.getByTestId('nav-events').evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('none');
   await page.getByRole('button',{name:'فتح قائمة التنقل'}).tap();
@@ -482,7 +475,7 @@ test.describe('touch button presentation',()=>{
  });
 });
 
-for(const width of [390,1440])test(`events catalogue contains the released Mini Games product, one upcoming event and eight named bots at ${width}`,async({page})=>{
+for(const width of [390,1440])test(`events catalogue contains the released Mini Games product, one upcoming event and an honest BU’D bot empty state at ${width}`,async({page})=>{
  await page.setViewportSize({width,height:850});await page.goto('/?screen=events');
  await expect(page.locator('.platform-event-catalog .platform-product-card')).toHaveCount(3);
  const mini=page.getByTestId('product-card-mini');
@@ -494,21 +487,14 @@ for(const width of [390,1440])test(`events catalogue contains the released Mini 
  await expect(card.getByRole('button',{name:'قريبًا',exact:true})).toBeDisabled();
  await expect(card.getByRole('button',{name:/اشتر|إعداد/})).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
- await navigate(page,'bots');await expect(page.locator('.bud-bot-card')).toHaveCount(8);
- for(const name of ['الرومات المؤقتة','التيكت','قيف اواي','الالعاب','اللفلات','تجمعات','الحماية','اشتراكات']){
-  const trigger=page.getByRole('button',{name:'تفاصيل '+name,exact:true});await trigger.click();
-  const dialog=page.getByRole('dialog',{name,exact:true});await expect(dialog).toBeVisible();await expect(dialog).toContainText('قريبًا');
-  await expect(dialog.getByRole('button',{name:/شراء|إضافة البوت/})).toHaveCount(0);
-  await dialog.getByRole('button',{name:'إغلاق تفاصيل البوتات'}).press('Escape');await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
- }
+ await navigate(page,'bots');await expect(page.locator('.bud-bot-card')).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'لا توجد بوتات معروضة حاليًا'})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 
-for(const width of [390,1440])test(`selected catalogues: four-column bots and visible event cards at ${width}`,async({page})=>{
+for(const width of [390,1440])test(`selected catalogues: BU’D bot empty state and visible event cards at ${width}`,async({page})=>{
   await page.setViewportSize({width,height:900});await page.goto('/?screen=bots');
-  await expect(page.locator('.bud-bot-card')).toHaveCount(8);
-  const rows=await page.locator('.bud-bot-card').evaluateAll(cards=>cards.map(card=>Math.round(card.getBoundingClientRect().top)));
-  expect(rows.filter(y=>y===rows[0])).toHaveLength(width===1440?4:1);
+  await expect(page.getByRole('region',{name:'معرض بوتات بُعد'})).toBeVisible();
   await navigate(page,'events');
   await expect(page.getByTestId('event-catalog')).toBeVisible();
   const cards=page.locator('.bud-product-grid > article');
@@ -633,12 +619,8 @@ for(const viewport of [{width:320,height:568},{width:390,height:844},{width:430,
  await expect(tabbar.getByRole('tab',{name:'سياسة الخصوصية'})).toHaveAttribute('aria-selected','true');
  expect(await tabbar.evaluate(el=>getComputedStyle(el).overflowX)).toBe('auto');
  await page.goto('/?screen=bots&lang=ar');
- const card=page.locator('.bud-bot-card').first();
- await expect(card).toBeVisible();
- expect(await card.locator('.bud-magic-content').evaluate(el=>getComputedStyle(el).flexDirection)).toBe('row');
- await card.getByRole('button',{name:'تفاصيل الرومات المؤقتة'}).click();
- await expect(page.getByRole('dialog',{name:'الرومات المؤقتة'})).toContainText('لم يُطرح');
- await page.keyboard.press('Escape');
+ await expect(page.getByRole('heading',{name:'لا توجد بوتات معروضة حاليًا'})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  await page.route('**/api/owner?public=designs',route=>route.fulfill({status:200,json:{code:'OK',data:[]}}));
  await page.goto('/?screen=designs&lang=ar');
  await expect(page.getByTestId('design-gallery')).toBeVisible();
